@@ -1,0 +1,488 @@
+<!-- ===================== 1. GIT ===================== -->
+<article class="page" data-route="git" data-tab="1 Git" data-ch="1" data-title="Git and version control: Mid Solutions">
+<header class="phero" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='12' cy='12' r='4' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='42' r='4' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='42' cy='27' r='4' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M12 16v22M16 12h14a12 12 0 0 1 12 12' stroke='%23fff' stroke-width='1.3' fill='none'/%3E%3C/svg%3E&quot;)">
+ <div class="phero-in">
+  <div>
+   <h1>Git and version control</h1>
+   <p class="lede">Six marks in every paper, always the same shape: a list of tasks, a list of commands. Learn the twelve commands below and you can answer any of the eleven papers.</p>
+   <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-file"/></svg>11 questions, 54 marks</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-clock"/></svg>40 min</span></div>
+   <div class="acts"><button class="btn btn-light" type="button" data-act="und" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-check"/></svg>Mark as understood</button><button class="btn btn-ghost" type="button" data-act="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-target"/></svg>Take the quiz</button></div>
+  </div>
+  <figure class="plate" style="margin:0 0 -200px">
+   <svg class="ill" viewBox="0 0 480 300" style="--ar:16/10">
+    <g class="f"><path class="dash" d="M60 150 H200"/><path class="dash" d="M200 90 H360"/><path class="dash" d="M200 210 H360"/><circle class="fr" cx="60" cy="150" r="13"/></g>
+    <g class="d"><circle cx="60" cy="150" r="13"/><circle cx="200" cy="150" r="11"/><circle cx="200" cy="90" r="11"/><circle cx="200" cy="210" r="11"/><circle cx="360" cy="90" r="13"/><circle cx="360" cy="210" r="13"/>
+     <path d="M74 148 L189 95 M74 152 L189 205"/><path d="M211 88 L347 90 M211 212 L347 210"/>
+     <path d="M330 82 L345 90 L330 98"/><path d="M330 202 L345 210 L330 218"/></g>
+    <text class="lb" x="60" y="122" text-anchor="middle">main</text><text class="lb" x="200" y="66" text-anchor="middle">feature</text><text class="lb rd" x="360" y="66" text-anchor="middle">merged</text>
+    <text class="mut" x="120" y="136">commit</text><text class="mut" x="282" y="78">branch</text><text class="mut" x="282" y="228">branch</text>
+   </svg>
+   <figcaption><b>Plate 1.</b> A branch is a movable label pointing at one commit. Branching, committing and merging are the whole of the Git chapter in one picture.</figcaption>
+  </figure>
+ </div>
+</header>
+<div class="wrap bodyg"><nav class="rail" aria-label="Sections"></nav><div class="content">
+
+<section class="sec" data-t="Overview"><h2>Theory overview</h2>
+ <dl class="def"><dt>Version control system <small>course wording</small></dt><dd>A system that records changes to a file or set of files over time, so that you can recall any specific version later. Git is a <b>distributed</b> VCS: every clone has the full history, so there is no single central server.</dd></dl>
+ <dl class="def"><dt>Repository (repo)</dt><dd>A project directory that Git is tracking. It contains the working tree, the staging area (the <b>index</b>), and the commit history (the <b>.git</b> directory).</dd></dl>
+ <dl class="def"><dt>Commit</dt><dd>A snapshot of the project at one point in time, with a message, an author, a timestamp and a parent commit. Commits form a chain, which is how history and rollback work.</dd></dl>
+ <dl class="def"><dt>Branch</dt><dd>A lightweight, movable pointer to a commit. Creating a branch costs nothing and does not copy any files.</dd></dl>
+ <dl class="def"><dt>Staging area (index)</dt><dd>The list of changes that will go into the <b>next</b> commit. <code>git add</code> puts a file here. This is why a commit can include only some of your modified files.</dd></dl>
+ <h3>The three places a file can be</h3>
+ <div class="flow"><span>Working tree</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg><span>Staging area</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg><span class="g">Repository (commit)</span></div>
+ <p><code>git add</code> moves a file <b>working tree → staging</b>. <code>git commit</code> moves it <b>staging → repository</b>. <code>git checkout</code> / <code>git switch</code> moves it <b>back out</b>.</p>
+ <div class="note tip">Almost every paper asks the same sub-parts. Learn these twelve commands and you can assemble any answer:
+ <code>git init</code>, <code>git clone</code>, <code>git remote add</code>, <code>git config</code>, <code>git add</code>, <code>git commit</code>, <code>git branch</code>, <code>git checkout</code>/<code>git switch</code>, <code>git merge</code>, <code>git pull</code>, <code>git push</code>, <code>git reset</code>/<code>git revert</code>, <code>git status</code>, <code>git log</code>.</div>
+ <div class="note trap">Three words the papers mix up on purpose. <b>Commit</b> = save a version. <b>Push</b> = send commits to the remote. <b>Pull</b> = fetch from the remote and merge into your branch. <b>Merge</b> = combine two branches locally. If the question says "upload your work to GitHub", it wants <code>git push</code>; if it says "bring the recent version to your machine", it wants <code>git pull</code>.</div>
+</section>
+
+<section class="sec" data-t="How it's asked"><h2>How it is asked</h2>
+ <div class="scroll"><table><tr><th>Pattern</th><th>Papers</th><th>Marks</th></tr>
+ <tr><td>One long numbered task list → one command per task</td><td>262, 261, 253, 252, 251, 243, 242, 241, 233, 232, 231</td><td>4 to 6</td></tr>
+ <tr><td>One sub-part asks a <i>concept</i> (why staging? what are the two merge types?)</td><td>262, 261</td><td>2</td></tr>
+ <tr><td>Branch naming from a person's initials</td><td>262, 261</td><td>part of the 4</td></tr>
+ <tr><td>"Revert back to a previous commit, keeping only that commit's contents"</td><td>251, 243, 233, 232</td><td>part of the 4–6</td></tr></table></div>
+ <p>The task list changes every paper, but the verbs are always the same twelve. Read the scenario carefully for the two or three decisions that actually matter: <b>which branch</b>, <b>which remote</b>, and <b>whether to push</b>.</p>
+</section>
+
+<section class="sec" data-t="Command reference"><h2>Command reference</h2>
+ <div class="split">
+  <div><h3 class="h4">Setting up</h3>
+   <div class="cmd"><span class="p">git init</span>            <span class="m"># start a repo here</span></div>
+   <div class="cmd"><span class="p">git clone</span> &lt;url&gt;     <span class="m"># get a remote repo</span></div>
+   <div class="cmd"><span class="p">git remote add</span> origin &lt;url&gt;</div>
+   <div class="cmd"><span class="p">git config</span> --global user.name <span class="f">"DevMaster"</span></div>
+   <div class="cmd"><span class="p">git config</span> --global user.email <span class="f">"dev@example.com"</span></div></div>
+  <div><h3 class="h4">Branches</h3>
+   <div class="cmd"><span class="p">git branch</span>              <span class="m"># list</span></div>
+   <div class="cmd"><span class="p">git branch</span> &lt;name&gt;       <span class="m"># create</span></div>
+   <div class="cmd"><span class="p">git checkout</span> -b &lt;name&gt;  <span class="m"># create + switch</span></div>
+   <div class="cmd"><span class="p">git switch</span> &lt;name&gt;      <span class="m"># switch (modern)</span></div>
+   <div class="cmd"><span class="p">git switch</span> -c &lt;name&gt;    <span class="m"># create + switch</span></div>
+   <div class="cmd"><span class="p">git branch</span> -d &lt;name&gt;   <span class="m"># delete</span></div></div>
+ </div>
+ <div class="split">
+  <div><h3 class="h4">Saving work</h3>
+   <div class="cmd"><span class="p">git status</span>              <span class="m"># what is changed</span></div>
+   <div class="cmd"><span class="p">git add</span> &lt;file&gt;         <span class="m"># stage ONE file</span></div>
+   <div class="cmd"><span class="p">git commit</span> -m <span class="f">"msg"</span></div>
+   <div class="cmd"><span class="p">git log</span>                 <span class="m"># history of a file</span></div></div>
+  <div><h3 class="h4">Sharing and undoing</h3>
+   <div class="cmd"><span class="p">git merge</span> &lt;branch&gt;</div>
+   <div class="cmd"><span class="p">git pull</span> origin &lt;branch&gt;</div>
+   <div class="cmd"><span class="p">git push</span> origin &lt;branch&gt;</div>
+   <div class="cmd"><span class="p">git reset</span> --hard &lt;hash&gt;</div>
+   <div class="cmd"><span class="p">git revert</span> &lt;hash&gt;</div></div>
+ </div>
+ <div class="note ok"><b>The two merge types (262 Q1a).</b> A <b>fast-forward merge</b> happens when the branch you are merging is strictly ahead — Git just moves the label forward, no new merge commit is created and the history stays linear. A <b>three-way merge</b> happens when the two branches have <b>diverged</b>: Git looks at the common ancestor, merges the two sets of changes, and records a <b>merge commit</b> with two parents.</div>
+ <div class="note trap">For "revert back to commit X keeping only X's contents", the paper means <b>move the branch pointer back to X and discard everything after it</b>: <code>git reset --hard &lt;hash&gt;</code>. If the wording says "undo the commit but keep it in the history", use <code>git revert &lt;hash&gt;</code> instead. The papers (232, 233, 241, 251, 252) say "only the contents of the 1st commit will be preserved", which is the <b>reset</b> case.</div>
+</section>
+
+<section class="sec" data-t="262 & 261" data-src="262 Q1, 261 Q1"><h2>Paper 262 and Paper 261</h2>
+ <div class="q"><div class="qh"><span class="tag p">262 Q1a</span><span class="tag m">2</span></div><div class="qt">Explain the <b>TWO</b> different types of branch merging in Git.</div>
+ <div class="ans">
+  <p><b>1. Fast-forward merge.</b> It occurs when the branch being merged has no commits of its own that are missing from the current branch — the current branch is simply an ancestor. Git does not create a merge commit; it just moves the branch pointer forward along the same line, so the history stays a straight line.</p>
+  <p><b>2. Three-way merge.</b> It occurs when the two branches have <b>diverged</b> — each has commits the other does not. Git finds the <b>common ancestor</b> of the two branches, compares the changes made on each side since that ancestor, merges them, and records the result as a <b>merge commit</b> with two parents. If the same lines were changed on both sides, Git reports a <b>merge conflict</b> for a human to resolve.</p>
+  <div class="note tip">One-line summary that earns both marks: "Fast-forward = the branch is strictly ahead, so Git just moves the label and no merge commit is made; three-way = the branches have diverged, so Git merges from the common ancestor and creates a merge commit."</div>
+  <div class="note ex">Which one happens in each paper question? In 262 Q1b the feature branch is created from main, one commit is made on it, and main has not moved — so merging main with the feature branch is a <b>fast-forward</b>. In 261 Q1b the login and signup branches are both created from main and each gets a commit, so the branches have <b>diverged</b>: merging them is a <b>three-way merge</b>.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">262 Q1b</span><span class="tag m">4</span></div><div class="qt"><p>(i) Set up the remote repository <code>https://github.com/team/inventory-app.git</code> within your local system.</p><p>(ii) Create and switch to a new branch named <code>SK/feature-barcode-Scanner</code> to implement the barcode scanner feature <b>in a single command</b>.</p><p>(iii) Stage the files <code>scanner.js</code> and <code>scanner.css</code> and save a version of the project.</p><p>(iv) Delete the local feature branch <code>SK/feature-barcode-Scanner</code> after it has been merged with the main branch. Update your changes with the remote repository.</p></div>
+ <div class="ans">
+  <p class="sub">(i) Set up the remote</p>
+  <div class="cmd"><span class="p">git clone</span> https://github.com/team/inventory-app.git
+<span class="p">cd</span> inventory-app</div>
+  <p>Equivalently, if you already have the folder locally:</p>
+  <div class="cmd"><span class="p">git init</span>
+<span class="p">git remote add</span> origin https://github.com/team/inventory-app.git</div>
+  <p class="sub">(ii) Create and switch in a single command</p>
+  <div class="cmd"><span class="p">git switch</span> -c SK/feature-barcode-Scanner
+<span class="m"># or, the older equivalent:</span>
+<span class="p">git checkout</span> -b SK/feature-barcode-Scanner</div>
+  <p class="sub">(iii) Stage and save</p>
+  <div class="cmd"><span class="p">git add</span> scanner.js
+<span class="p">git add</span> scanner.css
+<span class="p">git commit</span> -m <span class="f">"Add barcode scanner feature"</span></div>
+  <p class="sub">(iv) Merge, delete the branch, and update</p>
+  <div class="cmd"><span class="p">git switch</span> main
+<span class="p">git merge</span> SK/feature-barcode-Scanner
+<span class="p">git branch</span> -d SK/feature-barcode-Scanner
+<span class="p">git pull</span> origin main
+<span class="p">git push</span> origin main</div>
+  <div class="note trap">"Update your changes with the remote repository" is <b>pull</b> (bring theirs in), not push. And the branch can only be deleted <b>after</b> the merge — <code>git branch -d</code> refuses to delete a branch whose commits are not merged, which is exactly the order the question asks for.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">261 Q1a</span><span class="tag m">2</span></div><div class="qt">Explain why <b>staging</b> is required before the actual commit, with an example.</div>
+ <div class="ans">
+  <p><b>Staging lets the user choose <i>which</i> files go into a commit</b>, instead of committing every modified file at once regardless of whether it is finished.</p>
+  <p><b>Example:</b> suppose <code>file1</code> and <code>file2</code> are finished but <code>file3</code> is still being worked on. With staging you can run <code>git add file1</code> and <code>git add file2</code> and then commit — <code>file3</code> stays out of the commit. Without staging (if <code>git commit -a</code> were the only option) all three modified files would go in together, and a half-finished <code>file3</code> would be recorded as a finished version.</p>
+  <div class="note tip">Staging also gives you a chance to <b>review</b> exactly what will be committed (<code>git diff --staged</code>) before it becomes permanent history, and it lets one commit carry one logical change — which is what makes the history readable later.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">261 Q1b</span><span class="tag m">4</span></div><div class="qt"><p>(i) Set up the remote repository <code>https://github.com/company/project.git</code> within your local system.</p><p>(ii) Create 2 separate branches for managing tasks related to <b>login</b> and <b>signup</b>. Assume "login.html" and "signup.html" have been created within the separate branches, and commit the changes.</p><p>(iii) Merge the login branch with the signup branch, and save the changes to the remote repository.</p><p>(iv) Sync the local main branch with the updated remote repository.</p></div>
+ <div class="ans">
+  <p class="sub">(i)</p>
+  <div class="cmd"><span class="p">git clone</span> https://github.com/company/project.git
+<span class="p">cd</span> project</div>
+  <p class="sub">(ii)</p>
+  <div class="cmd"><span class="p">git checkout</span> -b smz/feature_login
+<span class="p">git add</span> login.html
+<span class="p">git commit</span> -m <span class="f">"login file added"</span>
+<span class="p">git checkout</span> main
+<span class="p">git checkout</span> -b smz/feature_signup
+<span class="p">git add</span> signup.html
+<span class="p">git commit</span> -m <span class="f">"signup file added"</span></div>
+  <p class="sub">(iii)</p>
+  <div class="cmd"><span class="p">git switch</span> smz/feature_signup
+<span class="p">git merge</span> smz/feature_login
+<span class="p">git push</span> origin smz/feature_signup</div>
+  <p class="sub">(iv)</p>
+  <div class="cmd"><span class="p">git switch</span> main
+<span class="p">git pull</span> origin main</div>
+  <div class="note ex">The branch names carry the student's initials and a feature name — the papers use <code>smz/feature_login</code>, <code>SK/feature-barcode-Scanner</code>, <code>CN</code>, <code>CNJr</code>, <code>Audio</code>, <code>Video</code>, <code>Tower</code>, <code>Queens</code>. Use the exact names the question gives; the marker checks the name, not the format.</div>
+ </div></div>
+</section>
+
+<section class="sec" data-t="253 & 252" data-src="253 Q1, 252 Q1"><h2>Paper 253 and Paper 252</h2>
+ <div class="q"><div class="qh"><span class="tag p">253 Q1a</span><span class="tag m">6</span></div><div class="qt"><p>(i) Create a new local GIT repository on your machine and link it to <code>https://www.github.com/dev/PROJECT-X.git</code>.</p><p>(ii) Create 2 new files named Alpha.txt and Beta.txt, and save a version of the files <b>after staging them separately</b>.</p><p>(iii) Create 2 new branches named Eagle and Falcon.</p><p>(iv) On the Falcon branch, save the recent edit of the Beta.txt file, and on the Eagle branch, save the recent edit of the Alpha.txt file.</p><p>(v) You forgot to set your username and email. Set your username to DevMaster and your email to dev@example.com <b>globally</b>.</p><p>(vi) Someone modified the remote repository. Switch to the master branch and get the latest changes of the project to your machine. Merge all the work and branches, and upload everything to GitHub.</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># (i)</span>
+<span class="p">git init</span>
+<span class="p">git remote add</span> origin https://www.github.com/dev/PROJECT-X.git
+<span class="m"># (ii)</span>
+<span class="p">git add</span> Alpha.txt
+<span class="p">git add</span> Beta.txt
+<span class="p">git commit</span> -m <span class="f">"Add Alpha.txt and Beta.txt"</span>
+<span class="m"># (iii)</span>
+<span class="p">git branch</span> Eagle
+<span class="p">git branch</span> Falcon
+<span class="m"># (iv)</span>
+<span class="p">git checkout</span> Falcon
+<span class="p">git add</span> Beta.txt
+<span class="p">git commit</span> -m <span class="f">"Update Beta.txt on Falcon branch"</span>
+<span class="p">git checkout</span> Eagle
+<span class="p">git add</span> Alpha.txt
+<span class="p">git commit</span> -m <span class="f">"Update Alpha.txt on Eagle branch"</span>
+<span class="m"># (v)</span>
+<span class="p">git config</span> --global user.name <span class="f">"DevMaster"</span>
+<span class="p">git config</span> --global user.email <span class="f">"dev@example.com"</span>
+<span class="m"># (vi)</span>
+<span class="p">git checkout</span> master
+<span class="p">git pull</span> origin master
+<span class="p">git merge</span> Eagle
+<span class="p">git merge</span> Falcon
+<span class="p">git push</span> origin master</div>
+  <div class="note tip">Note the order in (iv): you must <b>check out the branch before you add and commit</b> the file on it, otherwise the commit lands on whatever branch you are currently on. This is the single most common mistake in the Git questions.</div>
+  <div class="note trap">The <b>marking note for 253</b>: "Every sub-question has 1 mark. In total, 6 marks." So one clear command per numbered item is the whole answer. Do not pad it with explanation.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">252 Q1a</span><span class="tag m">6</span></div><div class="qt"><p>(i) Download a repository from <code>https://github.com/ShoeMart/ShopEase.git</code>.</p><p>(ii) Set user name as ShopOps and user email as ops@shoemart.com.</p><p>(iii) Create two new branches named <code>hotfix-payment</code> and <code>feature-discounts</code>.</p><p>(iv) Move to the branch hotfix-payment, add file named payment-fix.js, then commit with message "Fix payment rounding bug".</p><p>(v) Add file named coupons.md to the branch feature-discounts, then commit with message "Document coupon rules".</p><p>(vi) Delete coupons.md, then commit with the message "Remove coupons draft".</p><p>(vii) Delete the current commit and go back to the previous commit (code: f00d1123).</p><p>(viii) Merge all the branches into master and upload the branch to GitHub.</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># (i)</span>
+<span class="p">git clone</span> https://github.com/ShoeMart/ShopEase.git
+<span class="p">cd</span> ShopEase
+<span class="m"># (ii)</span>
+<span class="p">git config</span> user.name <span class="f">"ShopOps"</span>
+<span class="p">git config</span> user.email <span class="f">"ops@shoemart.com"</span>
+<span class="m"># (iii)</span>
+<span class="p">git branch</span> hotfix-payment
+<span class="p">git branch</span> feature-discounts
+<span class="m"># (iv)</span>
+<span class="p">git checkout</span> hotfix-payment
+<span class="p">git add</span> payment-fix.js
+<span class="p">git commit</span> -m <span class="f">"Fix payment rounding bug"</span>
+<span class="m"># (v)</span>
+<span class="p">git checkout</span> feature-discounts
+<span class="p">git add</span> coupons.md
+<span class="p">git commit</span> -m <span class="f">"Document coupon rules"</span>
+<span class="m"># (vi)</span>
+<span class="p">git rm</span> coupons.md
+<span class="p">git commit</span> -m <span class="f">"Remove coupons draft"</span>
+<span class="m"># (vii)</span>
+<span class="p">git reset</span> --hard f00d1123
+<span class="m"># (viii)</span>
+<span class="p">git checkout</span> master
+<span class="p">git merge</span> hotfix-payment
+<span class="p">git merge</span> feature-discounts
+<span class="p">git push</span> origin master</div>
+  <div class="note ex">For (vii) the wording is "delete the current commit and go back to the previous commit (code: f00d1123)". Two readings: <code>git reset --hard f00d1123</code> if the hash <i>is</i> the one to keep, or <code>git reset --hard HEAD~1</code> to step back one commit. Because the paper gives a specific code, <b>reset --hard f00d1123</b> is the safe answer: it moves the branch pointer to that commit and discards everything after it.</div>
+  <div class="note trap">For (vi) the file must be deleted <b>and staged</b> in one step: <code>git rm coupons.md</code> does both. <code>git add coupons.md</code> would do the opposite — it would <i>stage</i> the deletion for commit, which is also correct, but <code>git rm</code> is cleaner because it also removes it from the working tree.</div>
+ </div></div>
+</section>
+
+<section class="sec" data-t="251 & 243" data-src="251 Q1, 243 Q1"><h2>Paper 251 and Paper 243</h2>
+ <div class="q"><div class="qh"><span class="tag p">251 Q1a</span><span class="tag m">6</span></div><div class="qt"><p>(i) Make a new GIT repository on your machine from this link <code>www.github.com/MASK</code>.</p><p>(ii) Create 2 new files named Steel.txt and Scorpio.txt and save a version of the files.</p><p>(iii) Create 2 new branches named Tower and Queens.</p><p>(iv) On the Queens branch, save the recent edit of the Scorpio.txt file.</p><p>(v) On the Tower branch, save the recent edit of the Steel.txt file.</p><p>(vi) Create a new file named Shield.txt and save it to the Queens branch.</p><p>(vii) You forgot to set your name and email. Set your name and email.</p><p>(viii) You want to see what changes your teammates have made. Bring the recent version of the project on your machine.</p><p>(ix) Merge all the work and branches and upload your work to GitHub.</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># (i)</span>
+<span class="p">git clone</span> https://github.com/MASK.git
+<span class="p">cd</span> MASK
+<span class="m"># (ii)</span>
+<span class="p">git add</span> Steel.txt
+<span class="p">git add</span> Scorpio.txt
+<span class="p">git commit</span> -m <span class="f">"Add Steel.txt and Scorpio.txt"</span>
+<span class="m"># (iii)</span>
+<span class="p">git branch</span> Tower
+<span class="p">git branch</span> Queens
+<span class="m"># (iv)</span>
+<span class="p">git checkout</span> Queens
+<span class="p">git add</span> Scorpio.txt
+<span class="p">git commit</span> -m <span class="f">"Update Scorpio.txt"</span>
+<span class="m"># (v)</span>
+<span class="p">git checkout</span> Tower
+<span class="p">git add</span> Steel.txt
+<span class="p">git commit</span> -m <span class="f">"Update Steel.txt"</span>
+<span class="m"># (vi)</span>
+<span class="p">git checkout</span> Queens
+<span class="p">git add</span> Shield.txt
+<span class="p">git commit</span> -m <span class="f">"Add Shield.txt"</span>
+<span class="m"># (vii)</span>
+<span class="p">git config</span> --global user.name <span class="f">"DevMaster"</span>
+<span class="p">git config</span> --global user.email <span class="f">"dev@example.com"</span>
+<span class="m"># (viii)  bring the teammates' recent version down</span>
+<span class="p">git pull</span> origin master
+<span class="m"># (ix)</span>
+<span class="p">git checkout</span> master
+<span class="p">git merge</span> Tower
+<span class="p">git merge</span> Queens
+<span class="p">git push</span> origin master</div>
+  <div class="note tip">For (viii) you can also use <code>git fetch</code> to download without merging, but the paper says "bring the recent version of the project <b>on your machine</b>", which is <code>git pull</code> — fetch plus merge.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">243 Q1a</span><span class="tag m">6</span></div><div class="qt"><p>(i) Download a GIT repository from this link <code>www.github.com/CoolRepo</code>.</p><p>(ii) Create 2 new branches named Audio and Video.</p><p>(iii) Create 2 new files named Song.txt and Movie.txt.</p><p>(iv) Edit the Song.txt file and commit it to the Audio branch.</p><p>(v) Update the Movie.txt file and commit it to the Video branch.</p><p>(vi) Create a new file named Party.txt and commit it to the Audio branch.</p><p>(vii) Revert back to the previous commit in Audio branch.</p><p>(viii) Merge all the branches to the main branch and upload your work to GitHub.</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># (i)</span>
+<span class="p">git clone</span> https://github.com/CoolRepo.git
+<span class="p">cd</span> CoolRepo
+<span class="m"># (ii)</span>
+<span class="p">git branch</span> Audio
+<span class="p">git branch</span> Video
+<span class="m"># (iii)</span>
+<span class="p">git add</span> Song.txt
+<span class="p">git add</span> Movie.txt
+<span class="p">git commit</span> -m <span class="f">"Add Song.txt and Movie.txt"</span>
+<span class="m"># (iv)</span>
+<span class="p">git checkout</span> Audio
+<span class="p">git add</span> Song.txt
+<span class="p">git commit</span> -m <span class="f">"Update Song.txt on Audio"</span>
+<span class="m"># (v)</span>
+<span class="p">git checkout</span> Video
+<span class="p">git add</span> Movie.txt
+<span class="p">git commit</span> -m <span class="f">"Update Movie.txt on Video"</span>
+<span class="m"># (vi)</span>
+<span class="p">git checkout</span> Audio
+<span class="p">git add</span> Party.txt
+<span class="p">git commit</span> -m <span class="f">"Add Party.txt on Audio"</span>
+<span class="m"># (vii)  go back to the commit before the last one</span>
+<span class="p">git reset</span> --hard HEAD~1
+<span class="m"># (viii)</span>
+<span class="p">git checkout</span> main
+<span class="p">git merge</span> Audio
+<span class="p">git merge</span> Video
+<span class="p">git push</span> origin main</div>
+  <div class="note ex">For (vii) "revert back to the previous commit" with <b>no hash given</b> is <code>git reset --hard HEAD~1</code> (the ~1 means "one commit before HEAD"). If the paper gives a hash, use that hash instead — as in 252 Q1(vii) and 241 Q1.</div>
+ </div></div>
+</section>
+
+<section class="sec" data-t="242 & 241" data-src="242 Q1, 241 Q1"><h2>Paper 242 and Paper 241</h2>
+ <div class="q"><div class="qh"><span class="tag p">242 Q1a</span><span class="tag m">2</span></div><div class="qt">Explain how GIT helps in <b>version controlling</b> of a software.</div>
+ <div class="ans">
+  <ul><li><b>History and rollback:</b> every commit is a snapshot, so any earlier version of any file can be recovered later — you can compare, restore or revert.</li><li><b>Collaboration:</b> branches let several people work on different features at the same time without overwriting each other; merges combine the work afterwards.</li><li><b>Traceability:</b> each commit records who changed what, when and why, so you can see exactly what changed between two versions and find when a defect was introduced.</li><li><b>Backup and safety:</b> because Git is distributed, every clone is a full backup; the remote repository is a second copy.</li><li><b>Branching and experimentation:</b> a branch is a cheap label, so you can try an experiment on a separate branch and throw it away without touching the main line.</li><li><b>Quality control:</b> merging is where reviews and automated tests happen, so only tested work reaches the main branch.</li></ul>
+  <div class="note tip">For the 2-mark version, two clear bullets with a consequence each is enough: "It records every change so any version can be restored, and it supports branching so several developers can work in parallel and merge safely."</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">242 Q1b</span><span class="tag m">4</span></div><div class="qt"><p>(i) Download a GIT repository from this link <code>www.github.com/FunRepo</code>.</p><p>(ii) Create 2 new files named "Jerry.txt" and "Tom.txt".</p><p>(iii) Create 2 new branches named "CN" and "CNJr".</p><p>(iv) Edit the "Jerry.txt" file and commit it to the CNJr branch.</p><p>(v) Edit the "Tom.txt" file and commit it to the main branch.</p><p>(vi) Merge your work with the recent version in GitHub.</p><p>(vii) Delete "Jerry.txt" and commit it to the CNJr branch.</p><p>(viii) Merge all the branches to the main branch and upload your work to GitHub.</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># (i)</span>
+<span class="p">git clone</span> https://github.com/FunRepo.git
+<span class="p">cd</span> FunRepo
+<span class="m"># (ii)</span>
+<span class="p">git add</span> Jerry.txt
+<span class="p">git add</span> Tom.txt
+<span class="p">git commit</span> -m <span class="f">"Add Jerry.txt and Tom.txt"</span>
+<span class="m"># (iii)</span>
+<span class="p">git branch</span> CN
+<span class="p">git branch</span> CNJr
+<span class="m"># (iv)</span>
+<span class="p">git checkout</span> CNJr
+<span class="p">git add</span> Jerry.txt
+<span class="p">git commit</span> -m <span class="f">"Update Jerry.txt on CNJr"</span>
+<span class="m"># (v)</span>
+<span class="p">git checkout</span> main
+<span class="p">git add</span> Tom.txt
+<span class="p">git commit</span> -m <span class="f">"Update Tom.txt on main"</span>
+<span class="m"># (vi)  merge the remote's recent version into yours</span>
+<span class="p">git pull</span> origin main
+<span class="m"># (vii)</span>
+<span class="p">git checkout</span> CNJr
+<span class="p">git rm</span> Jerry.txt
+<span class="p">git commit</span> -m <span class="f">"Delete Jerry.txt"</span>
+<span class="m"># (viii)</span>
+<span class="p">git checkout</span> main
+<span class="p">git merge</span> CN
+<span class="p">git merge</span> CNJr
+<span class="p">git push</span> origin main</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">241 Q1</span><span class="tag m">6</span></div><div class="qt"><p>Write GIT commands for the following tasks:</p><ul><li>Initialize a GIT repository</li><li>Set your username and email</li><li>Create 2 branches named UI and Chat</li><li>Create 2 files named image.txt and text.txt.</li><li>Commit image.txt in the master branch, and text.txt in Chat branch</li><li>Edit the text.txt file and commit it in Chat branch</li><li>Create a new file design.txt and commit it in UI branch</li><li>Show history of the file text.txt</li><li>Edit the design.txt file and commit it in UI branch</li><li>Revert back to the previous commit of UI branch (Code: abc123)</li><li>Merge UI, Chat branches with the master branch</li><li>Upload all of your work to Github</li></ul></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># 1</span>
+<span class="p">git init</span>
+<span class="m"># 2</span>
+<span class="p">git config</span> --global user.name <span class="f">"Your Name"</span>
+<span class="p">git config</span> --global user.email <span class="f">"you@example.com"</span>
+<span class="m"># 3</span>
+<span class="p">git branch</span> UI
+<span class="p">git branch</span> Chat
+<span class="m"># 4</span>
+<span class="p">git add</span> image.txt
+<span class="p">git add</span> text.txt
+<span class="m"># 5  image.txt in master, text.txt in Chat</span>
+<span class="p">git commit</span> -m <span class="f">"Add image.txt"</span>
+<span class="p">git checkout</span> Chat
+<span class="p">git add</span> text.txt
+<span class="p">git commit</span> -m <span class="f">"Add text.txt"</span>
+<span class="m"># 6</span>
+<span class="p">git add</span> text.txt
+<span class="p">git commit</span> -m <span class="f">"Update text.txt"</span>
+<span class="m"># 7</span>
+<span class="p">git checkout</span> UI
+<span class="p">git add</span> design.txt
+<span class="p">git commit</span> -m <span class="f">"Add design.txt"</span>
+<span class="m"># 8</span>
+<span class="p">git log</span> text.txt
+<span class="m"># 9</span>
+<span class="p">git add</span> design.txt
+<span class="p">git commit</span> -m <span class="f">"Update design.txt"</span>
+<span class="m"># 10</span>
+<span class="p">git reset</span> --hard abc123
+<span class="m"># 11</span>
+<span class="p">git checkout</span> master
+<span class="p">git merge</span> UI
+<span class="p">git merge</span> Chat
+<span class="m"># 12</span>
+<span class="p">git push</span> origin master</div>
+  <div class="note trap">For step 5 the two files go to <b>different</b> branches, so they need two separate commits with a <code>checkout</code> in between. Committing both at once on master would put text.txt on master too and lose the mark.</div>
+ </div></div>
+</section>
+
+<section class="sec" data-t="233, 232, 231" data-src="233 Q1, 232 Q4, 231 Q2"><h2>Papers 233, 232 and 231</h2>
+ <div class="q"><div class="qh"><span class="tag p">233 Q1a</span><span class="tag m">2</span></div><div class="qt">Explain Git &amp; GitHub.</div>
+ <div class="ans">
+  <p><b>Git</b> is a <b>distributed version control system</b>. It runs on your machine and records every change to your files as a commit, so you can track who changed what and when, branch off to try ideas safely, and restore any earlier version. Each developer has a full copy of the repository and its history, so there is no single point of failure and no network is needed for normal work.</p>
+  <p><b>GitHub</b> is a <b>hosting service</b> for Git repositories — a place on the internet where repositories are stored and shared. It adds collaboration features on top of Git: pull requests with code review, issue tracking, wikis, CI/CD actions, and a web interface for browsing the history.</p>
+  <div class="note tip">The one-line distinction that earns the mark: <b>Git is the version control tool; GitHub is a website that hosts Git repositories and adds collaboration tools.</b></div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">233 Q1b</span><span class="tag m">4</span></div><div class="qt">You are inside a project folder from a terminal emulator. Write the commands for:</div>
+ <p class="mono">(I) Configure your name and email &nbsp;(II) Initiate a git repository being inside the specified folder &nbsp;(III) Create a file named start.txt, commit the change, show the status of git &nbsp;(IV) Create a new branch "design" and checkout to it; create two files "home.txt", "road.txt"; commit these changes &nbsp;(V) Checkout to master, create "tree.txt", merge with branch "design", delete the "design" branch &nbsp;(VI) Checkout to the commit with hash d7b7953, then delete all commits made after this</p>
+ <div class="ans">
+  <div class="cmd"><span class="m"># (I)</span>
+<span class="p">git config</span> --global user.name <span class="f">"DevMaster"</span>
+<span class="p">git config</span> --global user.email <span class="f">"dev@example.com"</span>
+<span class="m"># (II)</span>
+<span class="p">git init</span>
+<span class="m"># (III)</span>
+<span class="p">git add</span> start.txt
+<span class="p">git commit</span> -m <span class="f">"Add start.txt"</span>
+<span class="p">git status</span>
+<span class="m"># (IV)</span>
+<span class="p">git checkout</span> -b design
+<span class="p">git add</span> home.txt
+<span class="p">git add</span> road.txt
+<span class="p">git commit</span> -m <span class="f">"Add home.txt and road.txt"</span>
+<span class="m"># (V)</span>
+<span class="p">git checkout</span> master
+<span class="p">git add</span> tree.txt
+<span class="p">git commit</span> -m <span class="f">"Add tree.txt"</span>
+<span class="p">git merge</span> design
+<span class="p">git branch</span> -d design
+<span class="m"># (VI)  go back to that commit and discard everything after it</span>
+<span class="p">git reset</span> --hard d7b7953</div>
+  <div class="note ex">For (VI), "checkout to the commit" alone (<code>git checkout d7b7953</code>) puts you in a detached HEAD state — you can look at it but you cannot commit. To actually <b>delete the commits after it</b> and keep the branch pointing at it, use <code>git reset --hard d7b7953</code>. Write the reset; it is what the question asks for.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">232 Q4a</span><span class="tag m">6</span></div><div class="qt"><p>Write appropriate git commands to perform the following tasks:</p>
+ <p class="mono">- Initiate a git repository &nbsp;- Two files "f1.txt" and "f2.txt" have been created; perform a commit to save <b>only</b> "f1.txt" at this stage &nbsp;- Create a branch named "b-2" &nbsp;- Commit in "b-2" to save "f2.txt" &nbsp;- Update "f2.txt" and commit it in "b-2" again &nbsp;- Show the differences between the first and second commit of "b-2" (first = a11111, second = a22222) &nbsp;- Revert back to the first commit of "b-2" &nbsp;- Merge the branch "b-2" with master &nbsp;- Find out all the commits that updated "f2.txt" &nbsp;- Delete the branch "b-2"</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># 1</span>
+<span class="p">git init</span>
+<span class="m"># 2  stage and commit ONLY f1.txt</span>
+<span class="p">git add</span> f1.txt
+<span class="p">git commit</span> -m <span class="f">"Add f1.txt"</span>
+<span class="m"># 3</span>
+<span class="p">git checkout</span> -b b-2
+<span class="m"># 4</span>
+<span class="p">git add</span> f2.txt
+<span class="p">git commit</span> -m <span class="f">"Add f2.txt"</span>
+<span class="m"># 5</span>
+<span class="p">git add</span> f2.txt
+<span class="p">git commit</span> -m <span class="f">"Update f2.txt"</span>
+<span class="m"># 6  diff between two commits</span>
+<span class="p">git diff</span> a11111 a22222
+<span class="m"># 7  back to the first commit, discarding the second</span>
+<span class="p">git reset</span> --hard a11111
+<span class="m"># 8</span>
+<span class="p">git checkout</span> master
+<span class="p">git merge</span> b-2
+<span class="m"># 9  every commit that touched f2.txt</span>
+<span class="p">git log</span> --oneline f2.txt
+<span class="m"># 10</span>
+<span class="p">git branch</span> -d b-2</div>
+  <div class="note tip">Two commands that appear only here and are worth remembering: <code>git diff &lt;hash1&gt; &lt;hash2&gt;</code> compares two commits, and <code>git log &lt;file&gt;</code> shows only the commits that touched that file. The paper's "find out all the commits that updated f2.txt" is exactly <code>git log f2.txt</code>.</div>
+  <div class="note trap">The paper's last two lines have a typo — it says "hash code of 1st commit of b-2 is a22222" where it means a11111 (it already said a11111 earlier). Use <b>a11111</b>, the first commit.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">231 Q2</span><span class="tag m">6</span></div><div class="qt"><p>Write appropriate git commands to perform the following tasks:</p>
+ <p class="mono">- Initiate a git repository &nbsp;- Create three branches named b1, b2, and b3 &nbsp;- You created a file "SE.cpp"; commit it in b1 &nbsp;- You created "SE_newFeature.cpp"; commit it in b2 &nbsp;- Update "SE.cpp" and commit again in b1 &nbsp;- You created "SE_newFeature2.cpp"; commit it in b3 &nbsp;- Update again "SE.cpp" and commit again in b1 &nbsp;- Edit "SE_newFeature.cpp" and commit it again in b2 &nbsp;- Edit "SE_newFeature.cpp" and commit it again in b2 &nbsp;- Revert back to the first commit of b1 so only the contents of the 1st commit are preserved (hash a11111) &nbsp;- Merge b1, b2 and b3 with the master branch</p></div>
+ <div class="ans">
+  <div class="cmd"><span class="m"># 1</span>
+<span class="p">git init</span>
+<span class="m"># 2</span>
+<span class="p">git branch</span> b1
+<span class="p">git branch</span> b2
+<span class="p">git branch</span> b3
+<span class="m"># 3  SE.cpp in b1</span>
+<span class="p">git checkout</span> b1
+<span class="p">git add</span> SE.cpp
+<span class="p">git commit</span> -m <span class="f">"Add SE.cpp"</span>
+<span class="m"># 4  SE_newFeature.cpp in b2</span>
+<span class="p">git checkout</span> b2
+<span class="p">git add</span> SE_newFeature.cpp
+<span class="p">git commit</span> -m <span class="f">"Add SE_newFeature.cpp"</span>
+<span class="m"># 5  update SE.cpp in b1</span>
+<span class="p">git checkout</span> b1
+<span class="p">git add</span> SE.cpp
+<span class="p">git commit</span> -m <span class="f">"Update SE.cpp"</span>
+<span class="m"># 6  SE_newFeature2.cpp in b3</span>
+<span class="p">git checkout</span> b3
+<span class="p">git add</span> SE_newFeature2.cpp
+<span class="p">git commit</span> -m <span class="f">"Add SE_newFeature2.cpp"</span>
+<span class="m"># 7  update SE.cpp again in b1</span>
+<span class="p">git checkout</span> b1
+<span class="p">git add</span> SE.cpp
+<span class="p">git commit</span> -m <span class="f">"Update SE.cpp again"</span>
+<span class="m"># 8  edit SE_newFeature.cpp in b2</span>
+<span class="p">git checkout</span> b2
+<span class="p">git add</span> SE_newFeature.cpp
+<span class="p">git commit</span> -m <span class="f">"Update SE_newFeature.cpp"</span>
+<span class="m"># 9  edit it again in b2</span>
+<span class="p">git add</span> SE_newFeature.cpp
+<span class="p">git commit</span> -m <span class="f">"Update SE_newFeature.cpp again"</span>
+<span class="m"># 10  back to b1's first commit, discarding the later ones</span>
+<span class="p">git checkout</span> b1
+<span class="p">git reset</span> --hard a11111
+<span class="m"># 11</span>
+<span class="p">git checkout</span> master
+<span class="p">git merge</span> b1
+<span class="p">git merge</span> b2
+<span class="p">git merge</span> b3</div>
+  <div class="note tip">This is the paper that teaches the pattern: every "commit X in branch Y" is two lines — <code>git checkout Y</code> then <code>git add X</code> and <code>git commit</code>. Nothing else changes from paper to paper.</div>
+ </div></div>
+</section>
+
+<div class="quiz" data-quiz="git" data-title="Quick quiz: Git"></div>
+<div class="understood"><b>Got Git?</b><button class="btn btn-line" type="button">Mark as understood</button></div>
+<nav class="pager"></nav>
+</div></div>
+</article>

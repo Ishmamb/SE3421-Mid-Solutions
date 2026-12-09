@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Extracted paper artefacts — regenerate with extract.py from the PDFs
+img_*.png
+all_text.txt
+
+# The source exam papers themselves (not ours to redistribute)
+*.pdf
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Scratch files
+_extracted.js
+tmp_*.py
+dbg*.js

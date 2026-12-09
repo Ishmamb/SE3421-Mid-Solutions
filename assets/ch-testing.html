@@ -1,0 +1,121 @@
+<!-- ===================== 7. TESTING ===================== -->
+<article class="page" data-route="testing" data-tab="7 Testing" data-ch="3" data-title="Software Testing: Mid Solutions">
+<header class="phero" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M16 42h24' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M20 42V22l8-8 8 8v20' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3Cpath d='M28 42V32h6v10' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E&quot;)">
+ <div class="phero-in">
+  <div>
+   <h1>Software Testing</h1>
+   <p class="lede">Testing is the one topic where the papers ask a single classic question — but they ask it in several costumes: load vs stress, unit vs integration, black box vs white box, verification vs validation.</p>
+   <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-file"/></svg>1 direct question + linked concepts</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-clock"/></svg>20 min</span></div>
+   <div class="acts"><button class="btn btn-light" type="button" data-act="und" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-check"/></svg>Mark as understood</button><button class="btn btn-ghost" type="button" data-act="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-target"/></svg>Take the quiz</button></div>
+  </div>
+  <figure class="plate" style="margin:0 0 -190px">
+   <svg class="ill" viewBox="0 0 480 300" style="--ar:16/10">
+    <g class="f"><rect class="ft" x="20" y="30" width="440" height="50" rx="8"/><rect class="ft" x="20" y="100" width="440" height="50" rx="8"/><rect class="ft" x="20" y="170" width="440" height="50" rx="8"/><rect class="ft" x="20" y="240" width="440" height="40" rx="8"/></g>
+    <g class="d"><rect x="20" y="30" width="440" height="50" rx="8"/><rect x="20" y="100" width="440" height="50" rx="8"/><rect x="20" y="170" width="440" height="50" rx="8"/><rect x="20" y="240" width="440" height="40" rx="8"/>
+     <text class="lb" x="40" y="62">Unit testing — one module, white box</text>
+     <text class="lb" x="40" y="132">Integration testing — modules together</text>
+     <text class="lb" x="40" y="202">System testing — the whole product, black box</text>
+     <text class="mut" x="40" y="266">Acceptance testing — does the client accept it?</text>
+     <path d="M240 80v20M240 150v20M240 220v20" class="r"/></g>
+   </svg>
+   <figcaption><b>Plate 7.</b> The test-level pyramid: from the smallest unit up to the client's acceptance decision.</figcaption>
+  </figure>
+ </div>
+</header>
+<div class="wrap bodyg"><nav class="rail" aria-label="Sections"></nav><div class="content">
+
+<section class="sec" data-t="Overview"><h2>Theory overview</h2>
+ <h3>What testing is (and the two words the papers exploit)</h3>
+ <p><b>Verification</b> = "Are we building the product <b>right</b>?" — are we building the product the way the design and the specification said to build it? It is an <b>internal</b> activity, done <b>throughout</b> development, and it is a <b>process-oriented</b> question. <b>Validation</b> = "Are we building the <b>right</b> product?" — does the product actually meet the user's real needs? It is done at the end (or at each release) and is <b>product-oriented</b>. The classic mnemonics: verification is about <b>quality of the build</b>, validation is about <b>quality of use</b>.</p>
+ <h3>Levels of testing</h3>
+ <div class="scroll"><table><tr><th>Level</th><th>What is tested</th><th>Who</th><th>Technique</th></tr>
+ <tr><td><b>Unit (component) testing</b></td><td>A single module, class or function in isolation</td><td>Developer</td><td>White box</td></tr>
+ <tr><td><b>Integration testing</b></td><td>How modules work <b>together</b>; catches interface and data-format mismatches</td><td>Developer / integrator</td><td>Mostly white box, some black box</td></tr>
+ <tr><td><b>System testing</b></td><td>The <b>complete, integrated</b> product against its specification</td><td>Independent test team</td><td>Black box</td></tr>
+ <tr><td><b>Acceptance testing</b></td><td>Does the client accept it? (Alpha = user acceptance, Beta = operational acceptance)</td><td>The client / users</td><td>Black box</td></tr></table></div>
+ <h3>Techniques</h3>
+ <div class="scroll"><table><tr><th></th><th><b>White box</b></th><th><b>Black box</b></th></tr>
+ <tr><td><b>Also called</b></td><td>Structural / glass-box testing</td><td>Functional / behavioural testing</td></tr>
+ <tr><td><b>Knowledge of the code</b></td><td>Required — the tester reads the source</td><td>Not required — the tester only sees inputs and outputs</td></tr>
+ <tr><td><b>Derives test cases from</b></td><td><b>Control flow</b>, data flow, and the code structure</td><td>The <b>specification</b> / requirements</td></tr>
+ <tr><td><b>Strength</b></td><td>High coverage of paths, branches and statements; finds logic errors and dead code</td><td>Finds <b>missing</b> functions, wrong output, and interface errors; the tester need not know how it is implemented</td></tr>
+ <tr><td><b>Weakness</b></td><td>Cannot find missing requirements; misses what the code was never written to do</td><td>Enormous number of possible inputs; inefficient coverage; can repeat the same tests</td></tr>
+ <tr><td><b>Example</b></td><td>Testing every branch of <code>if (x &gt; 0)</code></td><td>Testing that logging in with a valid password succeeds and with a wrong one fails</td></tr></table></div>
+ <h3>Levels of testing within performance</h3>
+ <div class="scroll"><table><tr><th></th><th><b>Load testing</b></th><th><b>Stress testing</b></th></tr>
+ <tr><td><b>Question it asks</b></td><td>"Does the system behave correctly under the <b>expected</b> load?"</td><td>"Does the system behave correctly under <b>extreme</b> load — beyond its capacity?"</td></tr>
+ <tr><td><b>Load applied</b></td><td>At or slightly above <b>normal/expected</b> load</td><td>Beyond the <b>maximum expected</b> load, up to and past the breaking point</td></tr>
+ <tr><td><b>Goal</b></td><td>Find the <b>operating limits</b> and verify performance meets the stated requirements (response time, throughput, memory)</td><td>Find the <b>breaking point</b> and show how the system <b>fails</b> — gracefully or catastrophically</td></tr>
+ <tr><td><b>Typical result</b></td><td>The system performs as specified; bottlenecks are identified and tuned</td><td>Errors, crashes, data loss or degradation occur — the failure mode is characterised</td></tr>
+ <tr><td><b>Answer to "which is which"</b></td><td>Load = <b>within</b> the limit, verifying normal operation</td><td>Stress = <b>beyond</b> the limit, verifying failure behaviour</td></tr></table></div>
+ <div class="note tip">The one-line answer to 232 Q3a: <b>load testing measures performance under the expected workload; stress testing pushes past the capacity limit to find where and how the system breaks.</b> Load answers "is it fast enough at normal peak?"; stress answers "what happens when it is overloaded?"</div>
+ <h3>Other tests worth being able to name</h3>
+ <div class="scroll"><table><tr><th>Test</th><th>What it checks</th></tr>
+ <tr><td><b>Regression testing</b></td><td>That a change has <b>not broken</b> anything that used to work — run the existing suite after every change</td></tr>
+ <tr><td><b>Smoke testing</b></td><td>A quick pass over the main functions to see if the build is <b>stable enough</b> to test further</td></tr>
+ <tr><td><b>Alpha testing</b></td><td>Acceptance testing by the <b>developers</b> themselves in a development environment, before release</td></tr>
+ <tr><td><b>Beta testing</b></td><td>Acceptance testing by <b>real users</b> in a real environment, before final release</td></tr>
+ <tr><td><b>Usability testing</b></td><td>Whether real users can <b>perform real tasks</b> efficiently (see 241's AR-glass / restaurant-profile material)</td></tr>
+ <tr><td><b>Security testing</b></td><td>Attacks: confidentiality, integrity, authentication, authorisation, availability</td></tr></table></div>
+</section>
+
+<section class="sec" data-t="How it's asked"><h2>How it is asked</h2>
+ <div class="scroll"><table><tr><th>Pattern</th><th>Papers</th><th>Marks</th></tr>
+ <tr><td>Define two test types and explain the difference between them</td><td>232 Q3a (load vs stress)</td><td>3</td></tr>
+ <tr><td>Testing mentioned inside a process-model scenario (testing built into the model)</td><td>261 Q3b (XP: "high code quality, frequent testing, and regular integration"), 262 Q4b (TDD)</td><td>4</td></tr>
+ <tr><td>Testing as a required practice of an agile model</td><td>261 Q4b ("our code-testing process was too slow")</td><td>4</td></tr></table></div>
+ <div class="note view">Testing is <b>not</b> a big standalone topic in these papers — it appears mostly as the <b>TDD practice of XP</b> and as the <b>verification/validation</b> pair that shares marks with the requirements chapter. Do not over-invest here; learn 232 Q3a properly and know the XP testing practices.</div>
+</section>
+
+<section class="sec" data-t="Questions" data-src="232, 261, 262, 231"><h2>Questions and model answers</h2>
+ <div class="q"><div class="qh"><span class="tag p">232 Q3a</span><span class="tag m">3</span></div><div class="qt">What is <b>load testing</b> and <b>stress testing</b>? Explain the differences between these two types of testing.</div>
+ <div class="ans">
+  <p><b>Load testing.</b> Load testing measures the behaviour and the <b>performance</b> of the system under a <b>specified workload that is within the expected operating range</b> — typically the normal or peak load the system is designed for. The workload may be many concurrent users, a large volume of data, or a high rate of transactions. The purpose is to verify that the system <b>meets its stated performance requirements</b> (response time, throughput, memory and CPU usage) under realistic conditions, and to discover where the <b>bottlenecks</b> are so that they can be tuned. The system is expected to keep working correctly throughout; if it does not, that is a finding.</p>
+  <p><b>Stress testing.</b> Stress testing deliberately drives the system <b>beyond its expected capacity</b> — past the maximum load it was designed for, and up to (and beyond) the point where it breaks — and observes <b>how it fails</b>. The goal is not to prove the system keeps working, but to find its <b>breaking point</b> and characterise the failure mode: does it return errors gracefully while staying up, or does it crash, corrupt data or hang? A good system should <b>degrade gracefully</b> under stress, and stress testing is how you show that it does.</p>
+  <p><b>The differences, stated cleanly:</b></p>
+  <div class="scroll"><table><tr><th>Basis</th><th>Load testing</th><th>Stress testing</th></tr>
+ <tr><td><b>Load level</b></td><td>At or slightly above the <b>expected</b> load</td><td><b>Beyond</b> the expected load, to the breaking point</td></tr>
+ <tr><td><b>Purpose</b></td><td>Verify <b>correctness and performance</b> under normal/peak use; find and tune bottlenecks</td><td>Find the <b>breaking point</b> and observe <b>failure behaviour</b></td></tr>
+ <tr><td><b>Expected outcome</b></td><td>The system performs to specification</td><td>The system <b>fails</b> — but ideally <b>gracefully</b> and without data loss</td></tr>
+ <tr><td><b>Question answered</b></td><td>"Is it fast enough when we are busy?"</td><td>"What happens if we are busier than we designed for?"</td></tr></table></div>
+  <p><b>In one sentence:</b> load testing checks that the system performs properly under the workload it is supposed to handle, whereas stress testing deliberately exceeds that workload to find where the system fails and how it fails.</p>
+  <div class="note tip">Do not confuse stress testing with <b>load testing done at the maximum</b>: stress keeps increasing the load past the safe limit to break the system; load stays inside the limit and measures performance there.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">261 Q3b</span><span class="tag m">4</span></div><div class="qt">A gaming startup is building a <b>multiplayer mobile game</b> where users can battle each other in real time, customize avatars, and earn rewards. The team starts development with only a <b>rough idea of gameplay mechanics</b>. As development progresses, they <b>frequently experiment with new features</b> like power-ups, maps, and reward systems. After each release, players <b>provide feedback</b>, which often leads to major gameplay changes. The team also emphasizes <b>high code quality, frequent testing, and regular integration</b> to avoid bugs in live matches. Which software development model would be most suitable for this project? Explain with proper reasoning.</div>
+ <div class="ans">
+  <p><b>Model: Agile, most specifically XP (Extreme Programming) — the same family as Scrum, with XP's engineering practices at its heart.</b></p>
+  <p><b>Why this fits, evidence by evidence:</b></p>
+  <ul><li><b>"only a rough idea of gameplay mechanics" and "frequently experiment with new features"</b> — the requirements are <b>uncertain and evolving</b>, not fixed and knowable up front. A plan-driven model such as Waterfall would demand a frozen specification before coding begins, which is impossible here.</li><li><b>"After each release, players provide feedback, which often leads to major gameplay changes"</b> — this is <b>iterative development with stakeholder feedback</b>, the defining loop of an agile model. The feedback is used to re-prioritise the backlog for the next iteration, exactly as in Scrum's Sprint Review.</li><li><b>"high code quality, frequent testing, and regular integration to avoid bugs in live matches"</b> — this is the <b>engineering practice set of XP</b>: Test-Driven Development, Continuous Integration, Pair Programming, Collective Code Ownership, Refactoring and Simple Design. The phrase "regular integration" is literally Continuous Integration; "frequent testing" is TDD; "high code quality" is maintained by refactoring and simple design.</li><li><b>Live multiplayer</b> makes late defect discovery very expensive, so the practices that keep defects out continuously (TDD, CI) are worth their cost — agile does not mean test-late.</li></ul>
+  <p><b>Working principle of XP:</b> work in short iterations; for each small feature, the team writes a <b>failing test first</b>, then the <b>minimum code</b> that passes it, then <b>refactors</b>; pairs work together; code is <b>merged and tested continuously</b>; and a <b>customer is on site</b> answering questions. Each iteration produces a working increment that players can try, and their feedback shapes the next iteration.</p>
+  <p><b>Why not the others:</b> <b>Waterfall</b> is wrong because the mechanics are unknown up front and change after every release. <b>Spiral</b> would be defensible if the key risk were technical uncertainty needing prototypes (as in 262 Q3b), but the stated problems here are <b>changing requirements</b> plus the need for fast feedback and continuous quality — which agile handles better and more cheaply. <b>Prototyping</b> addresses the exploration of the gameplay idea but does not by itself give the continuous testing and integration the scenario demands.</p>
+  <div class="note tip">The paper's rubric is satisfied by: name the model → match each clause of the scenario to a characteristic → give the working principle. Match the clauses <b>one by one</b>; that is where the marks are.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">262 Q4b</span><span class="tag m">4</span></div><div class="qt"><b>Testing angle only:</b> In the appointment-system scenario, "Before implementing a new feature, a developer first writes a test that initially fails and then writes the minimum code necessary to make the test pass." Which XP practice is this, and what does it guarantee?</div>
+ <div class="ans">
+  <p><b>Test-Driven Development (TDD)</b>, the Red-Green-Refactor cycle. The developer writes a test that fails first, then the minimum code that makes it pass, then refactors without changing behaviour.</p>
+  <p><b>What it guarantees:</b> the feature is covered by an automated test <b>from the moment it exists</b>, so any later change that breaks it is caught immediately by the test suite rather than by a user. Because the test is written before the code, the test genuinely <b>specifies</b> the requirement — it cannot accidentally encode the implementation's bugs — and because only the minimum code is written, no speculative behaviour sneaks in. TDD also produces the regression safety net that makes the other XP practices, above all <b>Continuous Integration</b>, genuinely safe: every merge is checked by the whole suite.</p>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">261 Q4b</span><span class="tag m">4</span></div><div class="qt"><b>Testing angle only:</b> In the gardening-app scenario, the team "identified that their code-testing process was too slow and decided to automate part of it in the next iteration". Why does automating the test process matter for an agile team?</div>
+ <div class="ans">
+  <p>Because an agile team's <b>iteration length is its feedback speed</b>. If the test suite takes a long time to run, the team cannot know whether a change is safe until the next iteration, so the feedback loop that agile depends on becomes long and weak. Automating the slow part of the test process makes the suite <b>fast</b> and <b>reliable</b>, which is what allows the team to run it on <b>every commit</b> — that is Continuous Integration.</p>
+  <p>Concretely, automation buys three things: <b>immediate feedback</b> (a broken change is caught within minutes, so the offending commit is obvious and the cost of the fix is tiny); <b>confidence to integrate often</b> (the main branch stays always green, so the team never faces a big-bang merge); and <b>confidence to refactor</b> (the team can restructure the code because the tests prove the behaviour did not change).</p>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">231 Q3i</span><span class="tag m">2</span></div><div class="qt"><b>Refactoring angle:</b> "Explain what you understand by <b>refactoring</b>, and why we need to adopt it in our software development processes."</div>
+ <div class="ans">
+  <p><b>What it is.</b> Refactoring is the process of <b>restructuring the internal design of existing code without changing its observable behaviour</b> — improving how it is written (naming, structure, duplication, responsibility) while the external functionality stays exactly the same. It is the essence of XP's practice of the same name, and it is what keeps a system maintainable as it grows.</p>
+  <p><b>Why we need it</b> <span class="src">(paper 231's 2 + 4 split gives 2 marks to the definition above and 4 to part (ii), the code listing — give two reasons here and save the rest of the time for the listing).</span></p>
+  <ul><li><b>Code decays.</b> Under pressure to deliver, code accumulates duplication, long methods, tangled responsibilities and cryptic names. Every change made without refactoring makes the next change harder.</li><li><b>Refactoring keeps change cheap.</b> A well-structured system absorbs new requirements easily; a badly structured one makes every change risky and expensive. Refactoring is <b>investing now to pay later</b>.</li><li><b>Fewer defects.</b> Restructuring exposes latent problems — a method that does three things, a hidden dependency, a duplicated bug — and simplifying the design removes whole <i>classes</i> of defect rather than individual instances.</li><li><b>Better readability and understandability.</b> Clear names and single responsibilities mean a new developer (or the same one six months later) can work on the system.</li><li><b>It is the foundation of other agile practices.</b> TDD and Continuous Integration need a test suite to refactor safely; refactoring keeps the code simple enough for that suite to stay fast. And with <b>XP's pair programming</b>, a second pair member can spot the smell and refactor it immediately instead of writing it on a list.</li>
+  <li><b>Continuous refactoring keeps the design current</b> as requirements change, so the system does not become a patchwork of old solutions that no longer fit.</li></ul>
+  <div class="note tip">The full refactoring chapter covers this in detail — see the <b>Refactoring &amp; Code Smells</b> chapter for the catalogue of smells and the refactoring recipes.</div>
+ </div></div>
+</section>
+
+<div class="quiz" data-quiz="testing" data-title="Quick quiz: Testing"></div>
+<div class="understood"><b>Got Testing?</b><button class="btn btn-line" type="button">Mark as understood</button></div>
+<nav class="pager"></nav>
+</div></div>
+</article>

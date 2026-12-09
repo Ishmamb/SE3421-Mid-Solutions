@@ -1,0 +1,154 @@
+<!-- ===================== 9. EXAM SHEET ===================== -->
+<article class="page" data-route="strategy" data-tab="9 Exam sheet" data-ch="1" data-title="Exam Patterns and the Night-Before Sheet: Mid Solutions">
+<header class="phero" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect x='12' y='8' width='32' height='40' rx='4' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3Cpath d='M19 18h18M19 25h18M19 32h11' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M38 33l3 3 7-8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E&quot;)">
+ <div class="phero-in">
+  <div>
+   <h1>Exam patterns &amp; the night-before sheet</h1>
+   <p class="lede">What repeats across all eleven papers, the conventions the marker expects, every Git command on one page, and the checklist to run through the night before.</p>
+   <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-file"/></svg>11 papers mapped</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-clock"/></svg>20 min</span></div>
+   <div class="acts"><button class="btn btn-light" type="button" data-act="und" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-check"/></svg>Mark as understood</button><button class="btn btn-ghost" type="button" data-act="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-target"/></svg>Take the quiz</button></div>
+  </div>
+  <figure class="plate" style="margin:0 0 -190px">
+   <svg class="ill" viewBox="0 0 480 300" style="--ar:16/10">
+    <g class="f"><rect class="ft" x="30" y="30" width="120" height="70" rx="8"/><rect class="ft" x="180" y="30" width="120" height="70" rx="8"/><rect class="ft" x="330" y="30" width="120" height="70" rx="8"/><rect class="ft" x="30" y="130" width="200" height="70" rx="8"/><rect class="ft" x="260" y="130" width="190" height="70" rx="8"/><rect class="ft" x="30" y="230" width="420" height="50" rx="8"/></g>
+    <g class="d"><rect x="30" y="30" width="120" height="70" rx="8"/><rect x="180" y="30" width="120" height="70" rx="8"/><rect x="330" y="30" width="120" height="70" rx="8"/><rect x="30" y="130" width="200" height="70" rx="8"/><rect x="260" y="130" width="190" height="70" rx="8"/><rect x="30" y="230" width="420" height="50" rx="8"/>
+     <text class="lb" x="90" y="72" text-anchor="middle">Q1 Git</text>
+     <text class="lb" x="240" y="72" text-anchor="middle">Q2 Req</text>
+     <text class="lb" x="390" y="72" text-anchor="middle">Q3 Sec</text>
+     <text class="lb" x="130" y="172" text-anchor="middle">Q4 Model / Agile</text>
+     <text class="lb" x="355" y="172" text-anchor="middle">Q4 Docs</text>
+     <text class="lb" x="240" y="262" text-anchor="middle">Q5 Refactoring code</text>
+     <path d="M90 100v30M240 100v30M390 100v30" class="r"/></g>
+   </svg>
+   <figcaption><b>Plate 9.</b> The shape of every paper since Summer 2023: Git, requirements, security, a model or agile question, and a refactoring code question.</figcaption>
+  </figure>
+ </div>
+</header>
+<div class="wrap bodyg"><nav class="rail" aria-label="Sections"></nav><div class="content">
+
+<section class="sec" data-t="Paper shape"><h2>The shape of every paper</h2>
+ <p>All eleven papers have the same skeleton. 231 and 232 were 1h45m with the questions grouped slightly differently; from 233 onward the pattern locked in and has not changed through 262.</p>
+ <div class="scroll"><table><tr><th>Slot</th><th>Topic</th><th>Marks</th><th>Shape of the question</th></tr>
+ <tr><td><b>Q1 (a) or (b)</b></td><td>Git / version control</td><td>2</td><td>A short conceptual question: what is Git, why staging, the two kinds of branch merging, how Git helps versioning</td></tr>
+ <tr><td><b>Q1 (b) or Q1 (6)</b></td><td>Git commands</td><td><b>4–6</b></td><td>A numbered list of 5–9 tasks; write the command for each</td></tr>
+ <tr><td><b>Q2 (a)</b></td><td>Requirements</td><td>2</td><td>BRS vs FRS, functional vs non-functional, elicitation vs validation, verification vs validation</td></tr>
+ <tr><td><b>Q2 (b)</b></td><td>Security</td><td>4</td><td>One scenario with 1–4 cases; name the attack or the violated property and explain</td></tr>
+ <tr><td><b>Q3 (b)</b></td><td>Process model</td><td>4</td><td>"Which model fits this scenario? Explain with proper reasoning" + the model's working principles</td></tr>
+ <tr><td><b>Q4 (a)</b></td><td>Documentation <b>or</b> Scrum</td><td>2</td><td>Classify two write-ups, or differentiate two Scrum elements</td></tr>
+ <tr><td><b>Q4 (b)</b></td><td>XP practices <b>or</b> Spiral</td><td>4</td><td>Name the practices in a story and explain each, or explain Spiral's risk management</td></tr>
+ <tr><td><b>Q5 (a)</b></td><td>Refactoring concept</td><td>2</td><td>Name a smell and its remedy, or explain what refactoring is and why</td></tr>
+ <tr><td><b>Q5 (b)</b></td><td><b>Refactoring code</b></td><td><b>4–6</b></td><td>A Java listing; name the smells, apply the recipes, show the new code, say why it is better</td></tr></table></div>
+ <div class="note view"><b>Where the marks actually are.</b> Git commands and the refactoring code question together are <b>10–12 marks of the 30</b> in every paper. They are the two blocks that can be prepared to a known standard. Learn them first and the remaining 18–20 marks come from the scenarios, where the pattern above tells you what to look for.</div>
+ <h3>Paper-by-paper index</h3>
+ <div class="scroll"><table><tr><th>Paper</th><th>Term</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th></tr>
+ <tr><td><b>231</b></td><td>Spring 23</td><td>Scrum roles (6)</td><td>Git commands (6)</td><td>Refactoring (2+4)</td><td>UML / design pattern (6)</td><td>Spiral (1+3+2)</td></tr>
+ <tr><td><b>232</b></td><td>Summer 23</td><td>BRS/FRS (2), Spiral (4)</td><td>Elicitation (2), security (4)</td><td>Load vs stress (3), XP (3)</td><td>Git (6)</td><td>Refactoring (2+6)</td></tr>
+ <tr><td><b>233</b></td><td>Fall 23</td><td>Git (2+4)</td><td>Documentation (2), Spiral (4)</td><td>Verif. vs valid. (2), security (4)</td><td>Scrum (2), XP (4)</td><td>Refactoring (2+4)</td></tr>
+ <tr><td><b>241</b></td><td>Spring 24</td><td>Git (6)</td><td>Verif. vs valid. (2), security (4)</td><td>AR-glass docs (2), security (4)</td><td>XP (2+4)</td><td>Refactoring (4)</td></tr>
+ <tr><td><b>242</b></td><td>Summer 24</td><td>Git (2+4)</td><td>Elicitation (2), security (4)</td><td>Keyboard docs (2), Spiral (4)</td><td>XP (2+4)</td><td>Refactoring (6)</td></tr>
+ <tr><td><b>243</b></td><td>Fall 24</td><td>Git (6)</td><td>Verif. vs valid. (2), security (4)</td><td>Docs types (2), Spiral (4)</td><td>Scrum (2+4)</td><td>Refactoring (2+4)</td></tr>
+ <tr><td><b>251</b></td><td>Spring 25</td><td>Git (6)</td><td>Func vs non-func (2), security (4)</td><td>Docs types (2), Waterfall (4)</td><td>Scrum (2), Spiral (4)</td><td>Refactoring (2+4)</td></tr>
+ <tr><td><b>252</b></td><td>Summer 25</td><td>Git (6)</td><td>Specification (2), security (4)</td><td>Docs types (2), V-Model (4)</td><td>Scrum (2), XP (4)</td><td>Refactoring (2+4)</td></tr>
+ <tr><td><b>253</b></td><td>Fall 25</td><td>Git (6)</td><td>Verif. vs valid. (2), security (4)</td><td>Docs types (2), model (4)</td><td>Spiral (2), XP (4)</td><td>Refactoring (2+4)</td></tr>
+ <tr><td><b>261</b></td><td>Spring 26</td><td>Staging (2), Git (4)</td><td>Func vs non-func (2), security (4)</td><td>Elicitation (2), model (4)</td><td>Scrum (2+4)</td><td>Refactoring (2+4)</td></tr>
+ <tr><td><b>262</b></td><td>Summer 26</td><td>Merging (2), Git (4)</td><td>Elicitation (2), security (4)</td><td>Docs types (2), two models (4)</td><td>Scrum (2), XP (4)</td><td>Refactoring (2+4)</td></tr></table></div>
+ <div class="note tip">Read this table before every practice paper. If you know the slot each topic occupies, you know <b>before you read the paper</b> which chapters to revise, and you can spot the one unusual question in a paper instantly.</div>
+</section>
+
+<section class="sec" data-t="Answering"><h2>How each question type is marked</h2>
+ <h3>1. The Git command question</h3>
+ <p>Write <b>one command per line, exactly as you would type it</b>, and put a brief reason next to it where it helps. The marker is checking that you know which command does what. Order matters for the operations that depend on each other (create the branch <i>before</i> committing to it; stage <i>before</i> committing), but the marker is generous about the order of independent items.</p>
+ <div class="note trap">The four commands that trip people up: <b><code>git add</code> before <code>git commit</code></b>; <b><code>git checkout -b</code></b> to create and switch in one step; <b><code>git pull</code> not <code>git push</code></b> when you want the remote's changes; <b><code>git revert</code> not <code>git reset --hard</code></b> when undoing a pushed commit.</div>
+ <h3>2. The security scenario question</h3>
+ <p>For each case, give a numbered answer with three beats: <b>(a)</b> name the attack or the violated property; <b>(b)</b> explain the mechanism <i>using the scenario's own words</i>; <b>(c)</b> state the consequence — what the attacker gains, or what the user loses. Two marks per case is typical: one for the name, one for the reasoning.</p>
+ <h3>3. The process-model question</h3>
+ <p>Use the fixed four-part structure: <b>name the model → why it fits this scenario (quote the evidence) → how it works → the drawbacks.</b> The "why" is the part that carries the marks: the scenario always contains two or three phrases that point at a particular model's strengths, and you must <i>quote</i> them.</p>
+ <h3>4. The documentation classification question</h3>
+ <p>Two write-ups → two labels → one reason each. The reason should name the <b>reader</b> and the <b>purpose</b>. Add one sentence on which you would prefer and why; it is often worth the last mark.</p>
+ <h3>5. The Scrum / XP question</h3>
+ <p>Name the element, then quote the <b>exact phrase</b> from the scenario that gave it away, then say what it buys the team. For XP, one bullet per practice, in the order the paragraph presents them.</p>
+ <h3>6. The refactoring code question</h3>
+ <p>Four parts, in this order, and do not skip the first or the last:</p>
+ <div class="flow"><span class="g">1. Smells</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg><span>2. Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg><span class="o">3. New code</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-arrow"/></svg><span>4. Why better</span></div>
+ <p>A partial refactoring with clear reasoning scores better than a complete but unexplained rewrite. If you are running out of time, write <b>part 1 and part 4 in full</b> and give the key part of the new code — the reasoning carries marks even when the listing is incomplete.</p>
+ <div class="note ex">The most common marks lost in the code question are the same every year: (1) no <b>smell names</b> — the marker wants "Duplicated Code", "Long Method", "Large Class", "Primitive Obsession", "Magic Numbers", "Temporary Variable"; (2) <b>no recipe names</b> — "Extract Class", "Extract Method", "Pull Up Method", "Introduce Parameter Object", "Replace Magic Number with Constant"; (3) <b>no closing sentence</b> on why the new design is better.</div>
+</section>
+
+<section class="sec" data-t="Git sheet"><h2>The complete Git command sheet</h2>
+ <h3>Setup and identity</h3>
+ <div class="cmd"><span class="p">git config --global user.name "DevMaster"</span>   <span class="m"># set the name</span>
+<span class="p">git config --global user.email "dev@example.com"</span>   <span class="m"># set the email</span>
+<span class="p">git config --list</span>   <span class="m"># check what is set</span></div>
+ <h3>Create and connect</h3>
+ <div class="cmd"><span class="p">git init</span>   <span class="m"># start a new repository here</span>
+<span class="p">git clone https://github.com/org/repo.git</span>   <span class="m"># get a copy of an existing one</span>
+<span class="p">git remote add origin https://github.com/org/repo.git</span>   <span class="m"># link a local repo to the remote</span>
+<span class="p">git remote -v</span>   <span class="m"># show the remotes</span></div>
+ <h3>Stage and commit</h3>
+ <div class="cmd"><span class="p">git add f1.txt</span>   <span class="m"># stage one file</span>
+<span class="p">git add .</span>   <span class="m"># stage everything changed</span>
+<span class="p">git commit -m "message"</span>   <span class="m"># record the staged changes</span>
+<span class="p">git status</span>   <span class="m"># what is staged, what is not</span>
+<span class="p">git diff</span>   <span class="m"># unstaged changes</span>
+<span class="p">git diff --staged</span>   <span class="m"># staged changes</span></div>
+ <h3>Branches</h3>
+ <div class="cmd"><span class="p">git branch</span>   <span class="m"># list branches</span>
+<span class="p">git branch b-2</span>   <span class="m"># create b-2 without switching</span>
+<span class="p">git checkout -b b-2</span>   <span class="m"># create b-2 AND switch to it</span>
+<span class="p">git switch -c feature-barcode</span>   <span class="m"># same thing, modern syntax</span>
+<span class="p">git checkout master</span>   <span class="m"># switch branch</span>
+<span class="p">git branch -d b-2</span>   <span class="m"># delete b-2 (safe: only if merged)</span>
+<span class="p">git branch -D b-2</span>   <span class="m"># force delete</span></div>
+ <h3>History and undo</h3>
+ <div class="cmd"><span class="p">git log</span>   <span class="m"># full history</span>
+<span class="p">git log --oneline</span>   <span class="m"># one line per commit</span>
+<span class="p">git log -- f2.txt</span>   <span class="m"># every commit that touched f2.txt</span>
+<span class="p">git show &lt;hash&gt;</span>   <span class="m"># show one commit</span>
+<span class="p">git diff a11111 a22222</span>   <span class="m"># differences between two commits</span>
+<span class="p">git checkout d7b7953</span>   <span class="m"># look at an old commit</span>
+<span class="p">git reset --soft &lt;hash&gt;</span>   <span class="m"># move HEAD, keep changes staged</span>
+<span class="p">git reset --hard &lt;hash&gt;</span>   <span class="m"># move HEAD and discard changes</span>
+<span class="p">git revert &lt;hash&gt;</span>   <span class="m"># new commit undoing an old one</span></div>
+ <h3>Merging and the remote</h3>
+ <div class="cmd"><span class="p">git merge b-2</span>   <span class="m"># merge b-2 into the current branch</span>
+<span class="p">git fetch origin</span>   <span class="m"># download remote commits, do not merge</span>
+<span class="p">git pull</span>   <span class="m"># fetch + merge  (253 Q1(b)(VI))</span>
+<span class="p">git pull --rebase</span>   <span class="m"># fetch + replay your commits on top</span>
+<span class="p">git push</span>   <span class="m"># upload the current branch</span>
+<span class="p">git push -u origin feature-barcode</span>   <span class="m"># push a new branch and set upstream</span></div>
+ <div class="note tip"><b>The two kinds of branch merge</b> (262 Q1a): <b>fast-forward</b> — the target branch has not diverged, so Git simply moves the pointer and the history stays linear; <b>three-way</b> (merge commit) — the branches have diverged, so Git finds the common ancestor, merges the changes and creates a commit with <b>two parents</b>.</div>
+</section>
+
+<section class="sec" data-t="Definitions"><h2>The definitions sheet</h2>
+ <dl class="def"><dt>BRS <small>Business Requirement Specification</small></dt><dd>States what the <b>organisation</b> wants from the system: the business objectives, the stakeholders and their views, the scope, and the constraints. It is written for the customer and the business, not for the developers.</dd></dl>
+ <dl class="def"><dt>FRS <small>Functional Requirement Specification</small></dt><dd>States the <b>functions</b> the system must provide, in terms the developers can build and the users can check — the detailed, numbered functional requirements derived from the BRS.</dd></dl>
+ <dl class="def"><dt>Functional vs non-functional</dt><dd><b>Functional</b> = what the system does ("the system shall generate a monthly statement"). <b>Non-functional</b> = how well it does it — performance, security, reliability, usability, availability, maintainability ("response within 2 seconds", "99.9% uptime").</dd></dl>
+ <dl class="def"><dt>Elicitation</dt><dd>Discovering and understanding the stakeholders' needs and constraints. Techniques: <b>interviews</b>, <b>observation</b>, <b>workshops / JAD</b>, <b>questionnaires</b>, <b>prototypes</b>, <b>document analysis</b>, use cases and user stories.</dd></dl>
+ <dl class="def"><dt>Verification vs validation</dt><dd><b>Verification</b> = "are we building the product <b>right</b>?" — is the specification complete, consistent, feasible and well written? <b>Validation</b> = "are we building the <b>right</b> product?" — does it really meet the user's needs? Verification is <b>internal and continuous</b>; validation is about the <b>finished product</b> and the user's satisfaction.</dd></dl>
+ <dl class="def"><dt>Refactoring</dt><dd>Changing the <b>internal structure</b> of software <b>without changing its observable behaviour</b>, to improve maintainability. Small, continuous, test-backed steps.</dd></dl>
+ <dl class="def"><dt>Scrum roles</dt><dd><b>Product Owner</b> — owns and orders the Product Backlog, decides what to build. <b>Scrum Master</b> — serves the team: facilitates the events, removes impediments, coaches Scrum. <b>Developers</b> — the cross-functional people who build the Increment each Sprint.</dd></dl>
+ <dl class="def"><dt>Scrum events</dt><dd><b>Sprint</b> (the fixed-length iteration), <b>Sprint Planning</b> (select backlog items, agree the Sprint Goal), <b>Daily Scrum</b> (15 minutes, every day), <b>Sprint Review</b> (inspect the Increment with stakeholders → improves the <b>product</b>), <b>Sprint Retrospective</b> (inspect the process → improves the <b>process and teamwork</b>).</dd></dl>
+ <dl class="def"><dt>Scrum artifacts</dt><dd><b>Product Backlog</b> (everything wanted, ordered; owned by the <b>PO</b>), <b>Sprint Backlog</b> (this Sprint only; owned by the <b>Developers</b>), <b>Increment</b> (the working product output, which must meet the <b>Definition of Done</b>).</dd></dl>
+ <dl class="def"><dt>The eight XP practices</dt><dd><b>Metaphor</b>, <b>Simple Design</b>, <b>Small Releases</b>, <b>Collective Code Ownership</b>, <b>Pair Programming</b>, <b>Test-Driven Development</b>, <b>Refactoring</b>, <b>Continuous Integration</b>. (A ninth, <b>On-Site Customer</b>, is used in the papers alongside these — treat the set as nine.)</dd></dl>
+ <dl class="def"><dt>Documentation types</dt><dd><b>User-end</b> (for the person using the product: manual, tutorial, install, help, FAQ), <b>Technical</b> (for developers and admins: API, configuration, data formats, code layout), <b>Architectural</b> (for architects and maintainers: components, interactions, data flow, design rationale).</dd></dl>
+ <dl class="def"><dt>Security properties</dt><dd><b>Confidentiality</b> (only authorised users read it), <b>Integrity</b> (it is not altered without permission), <b>Authentication</b> (proving who you are), <b>Authorisation / access control</b> (what you may do), <b>Accountability / non-repudiation</b> (actions can be traced to their actor), <b>Availability</b> (the system is there when needed), <b>Privacy</b> (personal data stays private).</dd></dl>
+ <dl class="def"><dt>Load vs stress testing</dt><dd><b>Load testing</b> measures behaviour and performance under the <b>expected</b> workload, to verify the stated requirements and find bottlenecks. <b>Stress testing</b> drives the system <b>beyond</b> its capacity to find the breaking point and observe how it fails.</dd></dl>
+</section>
+
+<section class="sec" data-t="Night before"><h2>The night-before checklist</h2>
+ <div class="split">
+  <div><h3 class="h4">T − 60 min · Git</h3><ul><li>Write out the whole command sheet <b>on paper</b> from memory: init, config, add, commit, branch, checkout -b, merge, pull, push, log, revert, reset.</li><li>Check the two merges (fast-forward vs three-way) and the staging explanation.</li><li>Do <b>one</b> full command list end to end without looking.</li></ul></div>
+  <div><h3 class="h4">T − 45 min · Refactoring</h3><ul><li>Write the <b>smell list</b> from memory — 14 smells with their one-line meanings.</li><li>Write the <b>recipe list</b> — 14 recipes.</li><li>Recall the <b>four-part answer shape</b>: smells → recipes → code → why.</li><li>Re-read one listing (242's Food/Burger) and re-do it in your head.</li></ul></div>
+  <div><h3 class="h4">T − 30 min · Scenarios</h3><ul><li>Read each attack type once: phishing, pretexting, malware/Trojan, keylogger, ransomware, brute force, SQL injection, XSS, IDOR/broken access control, MITM, DDoS, session hijacking, buffer overflow, water-filling hole, typosquatting.</li><li>Map each to its property: confidentiality, integrity, authentication, authorisation, accountability, availability, privacy.</li></ul></div>
+  <div><h3 class="h4">T − 20 min · Agile & models</h3><ul><li>Scrum: 3 roles, 5 events, 3 artifacts — write them from memory.</li><li>XP: the 9 practices — write them from memory with one phrase each.</li><li>Models: the trigger phrase for each — "fixed and stable" → Waterfall, "explore the UI" → Prototyping, "risks are the main problem" → Spiral, "changing requirements" → Agile.</li></ul></div>
+  <div><h3 class="h4">T − 10 min · Requirements & docs</h3><ul><li>BRS vs FRS; functional vs non-functional; elicitation vs validation; verification vs validation.</li><li>The three documentation types and the one-line test for each.</li></ul></div>
+  <div class="r"><h3 class="h4">In the exam hall</h3><ul><li>Read all five questions first. Find the Git one and the refactoring one.</li><li>Write the <b>model answer's first line</b> for every question before the details — if you run out of time, the marks are already in.</li><li>For every scenario question, <b>quote the scenario</b> in your reasoning.</li><li>Leave five minutes to check that every Git question has a command on every line.</li></ul></div>
+ </div>
+ <div class="note ok"><b>The three sentences that buy the most marks.</b> "Refactoring changes the internal structure <b>without changing the observable behaviour</b>." "The <b>Product Owner</b> decides what to build; the <b>Scrum Master</b> makes sure the team can build it." "The <b>Sprint Review</b> improves the product; the <b>Sprint Retrospective</b> improves the process and the teamwork."</div>
+</section>
+
+<div class="quiz" data-quiz="strategy" data-title="Quick quiz: Exam patterns"></div>
+<div class="understood"><b>Ready for the exam?</b><button class="btn btn-line" type="button">Mark as understood</button></div>
+<nav class="pager"></nav>
+</div></div>
+</article>

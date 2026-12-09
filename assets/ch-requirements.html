@@ -1,0 +1,145 @@
+<!-- ===================== 2. REQUIREMENTS ===================== -->
+<article class="page" data-route="requirements" data-tab="2 Requirements" data-ch="1" data-title="Requirements engineering: Mid Solutions">
+<header class="phero" style="--pat:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect x='10' y='12' width='36' height='30' rx='3' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M10 22h36M22 22v20' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E&quot;)">
+ <div class="phero-in">
+  <div>
+   <h1>Requirements engineering</h1>
+   <p class="lede">BRS versus FRS, functional versus non-functional, elicitation versus validation. Three distinctions, and the papers keep asking all three in different clothes.</p>
+   <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-file"/></svg>11 questions, 33 marks</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-clock"/></svg>35 min</span></div>
+   <div class="acts"><button class="btn btn-light" type="button" data-act="und" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-check"/></svg>Mark as understood</button><button class="btn btn-ghost" type="button" data-act="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-target"/></svg>Take the quiz</button></div>
+  </div>
+  <figure class="plate" style="margin:0 0 -200px">
+   <svg class="ill" viewBox="0 0 480 300" style="--ar:16/10">
+    <g class="f"><rect class="ft" x="30" y="50" width="180" height="200" rx="12"/><rect class="fp" x="270" y="90" width="180" height="130" rx="12"/></g>
+    <g class="d"><rect x="30" y="50" width="180" height="200" rx="12"/><rect x="270" y="90" width="180" height="130" rx="12"/>
+     <circle cx="75" cy="100" r="16"/><circle cx="130" cy="100" r="16"/><circle cx="75" cy="150" r="16"/><circle cx="130" cy="150" r="16"/>
+     <path d="M210 130 L270 140"/>
+     <path d="M305 140 h40 M365 140 h40 M325 180 h80"/>
+     <path d="M345 140 v40"/></g>
+    <text class="lb" x="120" y="215" text-anchor="middle">Elicitation</text><text class="lb rd" x="360" y="60" text-anchor="middle">Specification</text>
+    <text class="mut" x="75" y="135" text-anchor="middle">?</text>
+    <text class="mut" x="240" y="122">analyse</text>
+   </svg>
+   <figcaption><b>Plate 2.</b> Elicitation finds out what stakeholders want; specification writes it down; validation checks that what was written down is right.</figcaption>
+  </figure>
+ </div>
+</header>
+<div class="wrap bodyg"><nav class="rail" aria-label="Sections"></nav><div class="content">
+
+<section class="sec" data-t="Overview"><h2>Theory overview</h2>
+ <dl class="def"><dt>Requirements engineering</dt><dd>the process of <b>eliciting</b>, <b>analysing</b>, <b>specifying</b>, <b>validating</b> and <b>managing</b> the requirements for a system. It is the largest single contributor to project success or failure — most defects that reach production trace back to a misunderstood requirement.</dd></dl>
+ <dl class="def"><dt>BRS <small>Business Requirement Specification</small></dt><dd>What the <b>business</b> needs and why. High-level, non-technical, organisational. "The company needs to reduce customer service response time from 3 days to under 4 hours." It says <b>why</b>, not <b>how</b>.</dd></dl>
+ <dl class="def"><dt>FRS <small>Functional Requirement Specification</small></dt><dd>What the <b>system</b> must do. Detailed, technical, written for the developers. "The system shall allow a registered user to log in with a username and password and shall lock the account after 3 failed attempts." It says <b>how the behaviour works</b>, not <b>why the business wants it</b>.</dd></dl>
+ <div class="split">
+  <div><h3 class="h4">Functional requirements</h3><ul><li>Describe <b>features</b> and <b>behaviour</b> the system provides.</li><li>Written as "the system <b>shall</b> …".</li><li>Directly visible to the user.</li><li>Example: <b>Chat feature</b> — the user can send and receive messages in real time.</li></ul></div>
+  <div class="h4 r"><h3 class="h4">Non-functional requirements</h3><ul><li>Describe <b>qualities</b> the system must have.</li><li>How well, not what.</li><li>Not directly visible to the user.</li><li>Example: <b>Security</b> — passwords are hashed; sessions expire after 15 minutes.</li></ul></div>
+ </div>
+ <div class="note tip">The classic exam phrasing: "Functional requirements are the <b>direct features</b> of the system; non-functional requirements are <b>not direct features</b> but improve the <b>quality</b> of the system." Use exactly this.</div>
+ <h3>The four activities you must keep apart</h3>
+ <div class="scroll"><table><tr><th>Activity</th><th>What it does</th><th>Key question it answers</th></tr>
+ <tr><td><b>Elicitation</b></td><td>Gathering requirements from stakeholders (interviews, surveys, observation, prototyping, brainstorming)</td><td>What does the client actually <b>want</b>?</td></tr>
+ <tr><td><b>Analysis</b></td><td>Modelling the requirements: resolving conflicts, prioritising, feasibility</td><td>Is the set of requirements <b>coherent and possible</b>?</td></tr>
+ <tr><td><b>Specification</b></td><td>Writing the requirements down formally (BRS, FRS, SRS, use cases, user stories)</td><td>What exactly <b>will be built</b>?</td></tr>
+ <tr><td><b>Validation</b></td><td>Checking the written requirements are correct, complete, consistent and testable</td><td>Did we <b>write down the right thing</b>?</td></tr></table></div>
+ <dl class="def"><dt>Verification vs validation</dt><dd><b>Verification</b>: "Are we building the product <b>right</b>?" — a <b>process</b> question, done <b>during</b> development (reviews, walkthroughs, testing against the specification). <b>Validation</b>: "Have we built the <b>right</b> product?" — a <b>product</b> question, done <b>after</b> development (does it really do what the user needed).</dd></dl>
+ <div class="note trap">This is the single most reliable 2-mark question in the course and it appears three times: 233 Q3(a), 243 Q2(a) and 253 Q2(a) ask it directly, and 261 Q3(a) asks its close cousin (elicitation vs validation). Learn the sentence and you never lose it again.</div>
+</section>
+
+<section class="sec" data-t="How it's asked"><h2>How it is asked</h2>
+ <div class="scroll"><table><tr><th>Pattern</th><th>Papers</th><th>Marks</th></tr>
+ <tr><td>Verification vs validation</td><td>233 Q3a, 243 Q2a, 253 Q2a</td><td>2</td></tr>
+  <tr><td>Elicitation vs validation</td><td>261 Q3a</td><td>2</td></tr>
+ <tr><td>Functional vs non-functional requirements</td><td>241 Q2a, 251 Q2a, 261 Q2a</td><td>2</td></tr>
+ <tr><td>Define BRS and FRS</td><td>232 Q1a, 241 Q2a</td><td>2</td></tr>
+ <tr><td>What is requirement elicitation? Name techniques.</td><td>232 Q2a, 242 Q2a, 262 Q2a</td><td>2</td></tr>
+ <tr><td>Requirement Specification process + two models</td><td>252 Q2a</td><td>2</td></tr></table></div>
+</section>
+
+<section class="sec" data-t="Verification vs validation" data-src="5 papers"><h2>Verification versus validation</h2>
+ <div class="q"><div class="qh"><span class="tag p">253 Q2a</span><span class="tag m">2</span></div><div class="qt">What is the difference between <b>Requirement Verification</b> and <b>Requirement Validation</b>? Explain with proper reasoning.</div>
+ <div class="ans">
+  <p><b>Requirement Verification</b> is the process of checking that the requirements as written are <b>correct, complete, consistent, unambiguous and testable</b> — that is, checking the <b>document</b> against what the stakeholders actually said and against the quality criteria. It is done <b>during</b> development, as a review activity.</p>
+  <p><b>Requirement Validation</b> is the process of checking that the requirements, once built into the system, <b>really satisfy the stakeholders' needs</b> — that the product does what the users actually wanted. It is done <b>after</b> development, using the real system and real users.</p>
+  <div class="note tip">Mnemonic that carries the marks: <b>Verification = "Are we building the product right?" (process, during). Validation = "Have we built the right product?" (product, after).</b></div>
+  <div class="note ex">Example: a hospital system where the spec says "patients shall be identified by a 6-digit ID". Verification finds that the ID field can hold 7 digits and that two patients are listed with the same ID — the document has a defect. Validation finds that doctors would rather scan a barcode than type an ID — the requirement was technically right but is the wrong product.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">261 Q3a</span><span class="tag m">2</span></div><div class="qt">Differentiate between <b>Requirement Elicitation</b> and <b>Requirement Validation</b>.</div>
+ <div class="ans">
+  <p><b>Requirement Elicitation</b> is the process of <b>gathering</b> the requirements — discovering what the stakeholders and users need and want. It is done at the <b>start</b> of the project, through interviews, surveys, observation, focus groups, brainstorming, prototyping and document analysis. Its output is a raw, possibly incomplete and conflicting, set of needs.</p>
+  <p><b>Requirement Validation</b> is the process of <b>checking</b> the collected requirements to ensure they are <b>correct, complete, consistent with each other, feasible and testable</b>, and that they really represent what the users need. It is done <b>after</b> elicitation and analysis, before the requirements are frozen and the build begins.</p>
+  <div class="note tip">In one line: <b>Elicitation = finding out (what do they want?). Validation = checking (is what we found right?).</b></div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">233 Q3a</span><span class="tag m">2</span></div><div class="qt">What is the difference between <b>Requirement Verification</b> and <b>Requirement Validation</b>? Explain with suitable examples.</div>
+ <div class="ans">
+  <p><b>Elicitation</b> is the process of discovering and gathering the requirements that stakeholders need from the system — interviews, surveys, observation, focus groups, prototyping, brainstorming, reading existing documents. Its output is the set of <b>needs</b>.</p>
+  <p><b>Analysis</b> is the process of <b>interpreting and modelling</b> those needs: resolving conflicts between stakeholders, identifying missing requirements, checking feasibility against cost and schedule, prioritising (e.g. MoSCoW), and grouping them into a coherent, complete set that can be specified. Its output is the <b>analysed, agreed</b> requirement set.</p>
+  <div class="note tip">Elicitation is about <b>collecting</b>; analysis is about <b>making sense of</b> what was collected. Both happen before specification.</div>
+ </div></div>
+</section>
+
+<section class="sec" data-t="Functional vs non-functional" data-src="241, 251, 261"><h2>Functional versus non-functional requirements</h2>
+ <div class="q"><div class="qh"><span class="tag p">261 Q2a</span><span class="tag m">2</span></div><div class="qt">What is the difference between <b>Functional Requirements</b> and <b>Non-Functional Requirements</b>? Explain with a suitable example for each.</div>
+ <div class="ans">
+  <p><b>Functional requirement</b> — a statement of a <b>feature</b> the system must provide, i.e. the <b>direct behaviour</b> of the software. It describes <b>what the system does</b> and is usually written as "the system shall …".</p>
+  <p class="res"><b>Example:</b> "The system shall allow a registered user to log in with a username and password."</p>
+  <p><b>Non-functional requirement</b> — a statement about a <b>quality</b> the system must have. It is <b>not a direct feature</b>; it describes <b>how well</b> the system does what it does, and it is usually not visible to the end user.</p>
+  <p class="res"><b>Example:</b> "The system shall encrypt stored passwords" or "the system shall respond within 2 seconds for 95% of requests."</p>
+  <div class="note tip">The marker's own words from 261 Q2a: "Functional Requirement: Direct features of a project, Example: Chat feature. Non-Functional Requirement: Not direct features, but rather improves the quality of the project, Example: Security." Write it in these terms.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">251 Q2a</span><span class="tag m">2</span></div><div class="qt">What is the difference between Functional and Non-Functional Requirements? Explain with an example.</div>
+ <div class="ans">
+  <p><b>Functional</b>: the <b>direct features</b> — the services the system provides and the outputs it produces. "The user can transfer money between accounts."</p>
+  <p><b>Non-functional</b>: the <b>qualities</b> of those features — how fast, how secure, how reliable, how usable. "A transfer must be completed within 3 seconds and the system must stay available 99.9% of the time."</p>
+  <div class="note tip">A reliable test: if you can <b>see it working</b>, it is functional; if you have to <b>measure it</b>, it is non-functional.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">241 Q2a</span><span class="tag m">2</span></div><div class="qt">Define <b>Business Requirement Specification</b>. How does <b>Functional Requirement</b> differ from <b>Non-Functional Requirement</b>? Explain with one example.</div>
+ <div class="ans">
+  <p><b>BRS</b> — the <b>Business Requirement Specification</b> is the high-level document that states <b>what the organisation needs</b> from the system and <b>why</b>, in business terms, independent of any implementation. It is written for managers and sponsors, not for programmers.</p>
+  <p><b>Example BRS:</b> "The university must be able to process a complete student admission cycle without manual re-entry of data, in order to reduce admission-processing time from 3 weeks to 4 days."</p>
+  <p><b>Functional requirement</b> = a <b>direct feature</b>: "The system shall allow the registrar to enter an applicant's marks and compute the aggregate."</p>
+  <p><b>Non-functional requirement</b> = a <b>quality</b>: "The system shall complete admission processing for 5,000 students within 4 hours."</p>
+  <div class="note tip">The chain the examiners like: <b>BRS = why (business goal) → FRS = what (system behaviour) → non-functional = how well (quality).</b></div>
+ </div></div>
+</section>
+
+<section class="sec" data-t="Elicitation techniques" data-src="232, 242, 262, 252"><h2>Elicitation and specification</h2>
+ <div class="q"><div class="qh"><span class="tag p">262 Q2a</span><span class="tag m">2</span></div><div class="qt">What is <b>Requirement Elicitation</b>? Mention <b>TWO</b> techniques used at this stage and explain them briefly.</div>
+ <div class="ans">
+  <p><b>Requirement elicitation</b> is the process of <b>gathering, discovering and understanding</b> the requirements of the system from the stakeholders — the people who will use it, sponsor it, or be affected by it. It focuses on understanding the <b>stakeholder needs and the domain knowledge</b> of the project.</p>
+  <p><b>Technique 1 — Interviews.</b> A structured or informal conversation between the developer and a stakeholder. It is the most direct technique: the analyst asks questions and follows up on answers, which exposes the <b>real</b> need behind a stated request and lets contradictions be spotted early. It is personal, so it is hard to schedule many people at once and dominant stakeholders can dominate the session.</p>
+  <p><b>Technique 2 — Surveys / questionnaires.</b> Written questions distributed to many stakeholders at once. This is efficient for <b>large groups</b> and gives quantitative data, but it cannot follow up on an unexpected answer, so it works best when the questions are well understood in advance.</p>
+  <div class="note ex">Other acceptable techniques, in case you prefer a different pair: <b>focus groups</b> (a moderated discussion of several users), <b>observation</b> (watching users do their real work), <b>prototyping</b> (a mock-up the client reacts to), <b>brainstorming</b> (free generation of ideas in a group), and <b>document analysis</b> (studying existing forms, manuals and regulations).</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">242 Q2a</span><span class="tag m">2</span></div><div class="qt">Explain the <b>Requirement Elicitation</b> process. What are some of the ways in which Requirement Elicitation is conducted?</div>
+ <div class="ans">
+  <p><b>Elicitation</b> is the first activity of requirements engineering: understanding the <b>problem domain</b> and discovering the <b>stakeholder needs</b> that the system must satisfy, before anything is designed. It produces a list of wants, which analysis then turns into a coherent requirement set.</p>
+  <p>Ways it is conducted: <b>interviews</b> (structured or unstructured), <b>surveys and questionnaires</b>, <b>focus groups</b>, <b>observation</b> of users at work, <b>prototyping</b>, <b>brainstorming</b>, <b>workshops</b>, and <b>analysis of existing documents</b> and systems.</p>
+  <div class="note tip">"Any 2 of the following" is what the 262 Q2a rubric says. Give two with a real sentence each, not just two names.</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">252 Q2a</span><span class="tag m">2</span></div><div class="qt">What is the <b>Requirements Specification</b> process? Mention two models that are used at this stage.</div>
+ <div class="ans">
+  <p><b>Specification</b> is the activity of writing the agreed requirements down formally, so that there is an <b>unambiguous, reviewable, testable</b> record of what the system must do. It turns the analysed needs into a formal document — the <b>SRS</b> (Software Requirements Specification) or its business-level equivalent — with numbered, structured, traceable statements.</p>
+  <p><b>Two models used at this stage:</b></p>
+  <ul><li><b>Use cases</b> — each use case describes one interaction between an actor and the system: its name, its actors, preconditions, a main flow of steps, alternative flows, and postconditions. The <b>use case diagram</b> shows which actors use which use cases.</li><li><b>User stories</b> (Agile) — a short statement in the form "As a &lt;role&gt;, I want &lt;capability&gt;, so that &lt;benefit&gt;", each with acceptance criteria, kept in a prioritised <b>product backlog</b>.</li></ul>
+  <div class="note ex">Also acceptable: data flow diagrams, ER models, and the classic <b>IEEE 830</b> SRS structure (introduction, overall description, specific system requirements, appendices).</div>
+ </div></div>
+
+ <div class="q"><div class="qh"><span class="tag p">232 Q1a</span><span class="tag m">2</span></div><div class="qt">Explain the terms <b>BRS</b> and <b>FRS</b>.</div>
+ <div class="ans">
+  <p><b>BRS — Business Requirement Specification.</b> A high-level, non-technical document that states <b>what the business</b> wants the system to achieve and <b>why</b>: the business objectives, the scope, the constraints and the benefits. It is derived from the business case and the strategic plan, and it is written for <b>sponsors and managers</b>. Example: "The bank must reduce branch operating cost by 30% by automating customer onboarding."</p>
+  <p><b>FRS — Functional Requirement Specification.</b> A detailed, technical document that states <b>what the system must do</b>: each function, its inputs, its outputs, its processing rules, its error handling and its performance limits. It is derived from the BRS plus the analysis, and it is written for <b>designers, developers and testers</b>. Example: "The system shall verify the applicant's submitted documents against the enrolment database and shall display the list of discrepancies."</p>
+  <div class="note tip">The BRS is <b>derived from</b> the business case; the FRS is <b>derived from</b> the BRS. That chain is the whole answer in one sentence.</div>
+ </div></div>
+</section>
+
+<div class="quiz" data-quiz="requirements" data-title="Quick quiz: requirements"></div>
+<div class="understood"><b>Got requirements?</b><button class="btn btn-line" type="button">Mark as understood</button></div>
+<nav class="pager"></nav>
+</div></div>
+</article>
